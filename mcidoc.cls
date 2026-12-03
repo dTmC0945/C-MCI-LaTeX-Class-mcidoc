@@ -112,7 +112,7 @@
 	/Student/.cd,
 	Prefix/.store in                 = \Student@Prefix,
 	Prefix                           = {unset},
-	Name/.store in                   = \Student@Name,
+	Name/.store in                   = \Global@StudentName,
 	Name                             = {Alistair M. Corwell},
 	Postfix/.store in                = \Student@Postfix,
 	Postfix                          = {unset},
@@ -787,7 +787,7 @@
 			}\linebreak% 
 			\textbf{%
 				\ifthenelse{\equal{\Student@Prefix}{unset}}{}{\Student@Prefix}
-				\Student@Name%
+				\Global@StudentName%
 				\ifthenelse{\equal{\Student@Postfix}{unset}}{}{, \Student@Postfix}
 			}\linebreak%
 			\textbf{%
@@ -828,7 +828,7 @@
 	\ofoot{\thepage}
 	\ifoot{%
 		\ifthenelse{\equal{\Student@Prefix}{unset}}{}{\Student@Prefix}
-		\Student@Name%
+		\Global@StudentName%
 		\ifthenelse{\equal{\Student@Postfix}{unset}}{}{, \Student@Postfix}
 	}
 	\renewcommand{\headfont}{\normalfont}
@@ -947,7 +947,7 @@
 	\ofoot{\thepage}
 	\ifoot{%
 		\ifthenelse{\equal{\Student@Prefix}{unset}}{}{\Student@Prefix}
-		\Student@Name%
+		\Global@StudentName%
 		\ifthenelse{\equal{\Student@Postfix}{unset}}{}{, \Student@Postfix}
 	}
 	\renewcommand{\headfont}{\normalfont}
@@ -1159,7 +1159,7 @@
 					\renewcommand{\arraystretch}{1.5}%
 					\begin{tabularx}{\textwidth}{sb}
 						\noindent\textcolor{gray!75!black}{\rule{\textwidth}{0.1mm}} \\
-						\textbf{Author(s)}                     & \Student@Name       \\
+						\textbf{Author(s)}                     & \Global@StudentName       \\
 						\textbf{Student ID(s)}\phantom{Circus} & \Global@StudentID   \\
 						\IfEqCase{\Report@Mode}{%
 							{Assignment}{\textbf{Supervisor}}
