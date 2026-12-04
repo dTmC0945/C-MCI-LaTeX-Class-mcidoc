@@ -65,13 +65,13 @@
 	Tables/.store in                 = \Thesis@ToC@Tables,
 	Tables                           = {set},
 	% Settings for the Double Degree Program
-	/Thesis/Double-Degree/.cd,
+	/Thesis/DoubleDegree/.cd,
 	Institution/.store in            = \Thesis@DD@Institution,
 	Institution                      = {unset},
-	Student-Number/.store in         = \Thesis@DD@StudentNumber,
-	Student-Number                   = {unset},
+	StudentID/.store in              = \Thesis@DD@StudentNumber,
+	StudentID                        = {unset},
 	% Settings for the Double Degree Supervisor
-	/Thesis/Double-Degree/Supervisor/.cd,
+	/Thesis/DoubleDegree/Supervisor/.cd,
 	Prefix/.store in                 = \Thesis@DD@Supervisor@Prefix,
 	Prefix                           = {unset},
 	Name/.store in                   = \Thesis@DD@Supervisor@Name,
@@ -99,7 +99,7 @@
 	% Thesis General Settings
 	/Thesis/.cd,
 	StudyProgram/.store in           = \Thesis@StudyProgram,
-	StudyProgram                     = {Mechatronics \& Smart Technologies},
+	StudyProgram                     = {unset},
 	Novelty/.store in                = \Thesis@DeclarationOfNovelty,
 	Novelty                          = {set},
 	Embargo/.store in                = \Thesis@EmbargoRequest,
@@ -179,8 +179,8 @@
 		/Thesis/.code                          = \pgfqkeys{/Thesis}{##1},
 		/Thesis/ToC/.code                      = \pgfqkeys{/Thesis/ToC}{##1},
 		/Thesis/Supervisor/.code               = \pgfqkeys{/Thesis/Supervisor}{##1},
-		/Thesis/Double-Degree/.code            = \pgfqkeys{/Thesis/Double-Degree}{##1},
-		/Thesis/Double-Degree/Supervisor/.code = \pgfqkeys{/Thesis/Double-Degree/Supervisor}{##1},
+		/Thesis/DoubleDegree/.code            = \pgfqkeys{/Thesis/DoubleDegree}{##1},
+		/Thesis/DoubleDegree/Supervisor/.code = \pgfqkeys{/Thesis/DoubleDegree/Supervisor}{##1},
 		/Thesis/Reviewer/.code                 = \pgfqkeys{/Thesis/Reviewer}{##1},
 		/Thesis/Bibliography/.code             = \pgfqkeys{/Thesis/Bibliography}{##1},
 		/Report/ToC/.code                      = \pgfqkeys{/Report/ToC}{##1},
@@ -707,9 +707,17 @@
 			\egroup%
 
 			\vspace{-1.5ex}
-
+            
 			\bgroup%
-			\bfseries\large\Thesis@StudyProgram\normalfont%
+            % 
+            \ifthenelse{\equal{\Thesis@StudyProgram}{unset}}{
+              \ifthenelse{\equal{\Global@Degree}{BSc}}{
+                \def\temp@Thesis@StudyProgram{Mechatronics}
+              }{}             
+            }{
+              \def\temp@Thesis@StudyProgram{\Thesis@StudyProgram}
+            }
+			\bfseries\large\temp@Thesis@StudyProgram\normalfont%
 
 			\vspace{-1.5ex}
 			\IfEqCase{\Global@Language}{

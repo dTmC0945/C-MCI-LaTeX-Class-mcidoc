@@ -1,115 +1,772 @@
-<!DOCTYPE html> 
-<html lang="en">  
-<head><title>2 Configuring the Document</title> 
-<meta  charset="utf-8" /> 
-<meta name="generator" content="TeX4ht (https://tug.org/tex4ht/)" /> 
-<meta name="viewport" content="width=device-width,initial-scale=1" /> 
-<link rel="stylesheet" type="text/css" href="temp.css" /> 
-<meta name="src" content="temp.tex" /> 
-<script>window.MathJax = { tex: { tags: "ams", }, }; </script> 
-<script type="text/javascript" async="async" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>  
-<title>mcidoc Student Documentation</title> 
-<link href="/pagefind/pagefind-component-ui.css" rel="stylesheet"> 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> 
-<script src="/pagefind/pagefind-component-ui.js" type="module"></script> 
-<link rel="stylesheet" type="text/css" href="flatweb.css"> 
-<script type="text/javascript" src="flatweb.js"></script> 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css"> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script> 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/solarized-light.min.css"/> 
-<script src="https://unpkg.com/highlightjs-copy/dist/highlightjs-copy.min.js"></script> 
-<link rel="stylesheet" href="https://unpkg.com/highlightjs-copy/dist/highlightjs-copy.min.css"/> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/latex.min.js"></script> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/matlab.min.js"></script> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dockerfile.min.js"></script> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/cmake.min.js"></script> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/makefile.min.js"></script> 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/markdown.min.js"></script> 
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/> <style> 
- </style> 
- <header> 
- <button class="toc" onclick="toggleTOC()">TOC</button> 
- <pagefind-modal></pagefind-modal> 
- </header> 
-</head><body 
->
-<page> 
-<div class="keyboard-help-menu"><div style="overflow-x:auto"> <table> <thead> <tr> <th>Key</th> <th>Description</th> </tr> </thead> <tbody> <tr> <td><kbd>t</kbd></td> <td>Enable/Disable Table of Contents</td> </tr> <tr> <td><kbd>n</kbd></td> <td>Visit Next Chapter</td> </tr> <tr> <td><kbd>p</kbd></td> <td>Visit Previous Chapter</td> </tr> <tr> <td><kbd>u</kbd></td> <td>Go to Top of Page</td> </tr> <tr> <td><kbd>b</kbd></td> <td>Go to Bottom of Page</td> </tr> <tr> <td><kbd>i</kbd></td> <td>Visit the Introduction Page</td> </tr> </tbody> </table> </div> </div> <nav class="wide"><img class="webbook-logo" src="logo/webbook-logo.svg"></img> <div class="header"> <div class="header-left"><span class="header-lecture-grade">M.Sc and B.Sc</span> 
-<span class="header-lecture-name">mcidoc Student Documentation</span> 
-<span class="header-webBook">WebBook</span> </div> <div class="header-right"> <span class="header-version">2026.SS.1</span> 
- <span class="header-chapter">Introduction</span></div></div> <div class="toc"><pagefind-modal-trigger></pagefind-modal-trigger><div class="toc-links"><a href="https://github.com/dTmC0945"><i class="fab fa-github" style='font-size:20px'></i></a><a href="https://scholar.google.com/citations?view_op=list_works\&hl=en\&user=lxQGADMAAAAJ"><i class="fa-brands fa-google-scholar" style='font-size:20px'></i></a><a href="https://www.researchgate.net/profile/Daniel-Mcguiness-2"><i class="fa-brands fa-researchgate" style='font-size:20px'></i></a><a href="https://dtmc0945.github.io/Th-MCI-Thesis-Topics/"><i class="fa-solid fa-book" style='font-size:20px'></i></a></div><hr><span class="chapterToc"><span class="number">0</span><span class="title"><a 
-href="index.html#x2-10000">index</a></span></span><span class="chapterToc"><span class="number">1</span><span class="title"><a 
-href="Introduction.html#x3-20001">Introduction</a></span></span><span class="sectionToc"><span class="number">1.1</span><span class="title"><a 
-href="AnOverviewofmciDoc.html#x4-30001.1">An Overview of mciDoc</a></span></span><span class="subsectionToc"><span class="number">1.1.1</span><span class="title"><a 
-href="AnOverviewofmciDoc.html#x4-40001.1.1">Purpose of Making</a></span></span><span class="subsectionToc"><span class="number">1.1.2</span><span class="title"><a 
-href="AnOverviewofmciDoc.html#x4-50001.1.2">Reading
-the Commands and Environments</a></span></span><span class="subsectionToc"><span class="number">1.1.3</span><span class="title"><a 
-href="AnOverviewofmciDoc.html#x4-60001.1.3">Currently Supported Formats</a></span></span><span class="subsectionToc"><span class="number">1.1.4</span><span class="title"><a 
-href="AnOverviewofmciDoc.html#x4-70001.1.4">Important
-Notice</a></span></span><span class="chapterToc"><span class="number">2</span><span class="title"><a 
-href="#x5-80002">Configuring the Document</a></span></span><span class="sectionToc"><span class="number">2.1</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-90002.1">Interfacing with SetMCI</a></span></span><span class="subsectionToc"><span class="number">2.1.1</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-100002.1.1">Notational
-Information</a></span></span><span class="subsectionToc"><span class="number">2.1.2</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-110002.1.2">Global Options</a></span></span><span class="subsectionToc"><span class="number">2.1.3</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-120002.1.3">Thesis Specific Options</a></span></span><span class="subsectionToc"><span class="number">2.1.4</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-130002.1.4">Custom Environments
-and Commands</a></span></span><span class="subsectionToc"><span class="number">2.1.5</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-140002.1.5">Supervisor</a></span></span><span class="subsectionToc"><span class="number">2.1.6</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-150002.1.6">Reviewer</a></span></span><span class="subsectionToc"><span class="number">2.1.7</span><span class="title"><a 
-href="InterfacingwithSetMCI.html#x6-160002.1.7">Table of Contents</a></span></span>
-<div class="lecture-materials"><div class="lecture-materials-title"><span class="material-title">Lecture Materials</span></div><div class="lecture-materials-body"><br><span class="lecture-book">LectureBook</span> <br><span class="tutorial-book">TutorialBook</span> <br><span class="laboratory-book">LaboratoryBook</span> <br><span class="lecture-slide">LectureSlide</span> <br><span class="lecture-handout">LectureHandout</span> <br><span class="assignments">Assignments</span> <br><span class="exams">Exams</span> </div> </div><div class="nav-footer"><div class="nav-footer-left"><span class="nav-footer-lecture">Daniel McGuiness</span> 
-<span class="nav-footer-webBook"><span id="bold" style="font-weight:bold;">Last Updated:</span> 1.7.2026, at 11:35.</span></div></div><span class="nav-comments">The website you are viewing is auto-generated using ParSnip and therefore subject to slight errors in typography and formatting. When in doubt, please consult the LectureBook. </span></div></div></nav> 
-
-<article class="chapter"> 
-<nav class="crosslinks-top"> <span class="nav-inactive"><span class="nav-next">NEXT</span></span> <a 
-href="Introduction.html" ><span class="nav-prev">PREV</span></a><a 
-href="Introduction.html#tailIntroduction.html" ><span class="nav-prev-tail">PREV-TAIL</span></a><a 
-href="#tailConfiguringtheDocument.html"><span class="nav-tail">TAIL</span></a><a 
-href="temp.html#ConfiguringtheDocument.html" ><span class="nav-up">UP</span></a></nav> 
-<h2 class="chapterHead"><div class="chapter-header">Chapter <span class="titlemark">2</span>  </div><br />  <a 
- id="x5-80002"></a>Configuring the Document</h2>
-<!--l. 205--><p class="noindent" >The entire configuration is handled by a single command <code class="verb"><span 
-class="ec-lmtt-10">\SetMCI</span></code> which the end user can change the
-behaviour by changing specific keys defined within. The accesible options changes depending on the
-<code class="verb"><span 
-class="ec-lmtt-10">state</span></code> the <code class="verb"><span 
-class="ec-lmtt-10">mcidoc</span></code> is in whereas some options are <span id="bold" style="font-weight:bold;">global</span> and are accesible across all <code class="verb"><span 
-class="ec-lmtt-10">states</span></code> of
-<code class="verb"><span 
-class="ec-lmtt-10">mcidoc.cls</span></code>.
-</p>
-<div class="sectionTOCS">
-<span class="sectionToc" >2.1  <a 
-href="InterfacingwithSetMCI.html#x6-90002.1">Interfacing with SetMCI</a></span>
-<br /><span class="subsectionToc" >2.1.1  <a 
-href="InterfacingwithSetMCI.html#x6-100002.1.1">Notational Information</a></span>
-<br /><span class="subsectionToc" >2.1.2  <a 
-href="InterfacingwithSetMCI.html#x6-110002.1.2">Global Options</a></span>
-<br /><span class="subsectionToc" >2.1.3  <a 
-href="InterfacingwithSetMCI.html#x6-120002.1.3">Thesis Specific Options</a></span>
-<br /><span class="subsectionToc" >2.1.4  <a 
-href="InterfacingwithSetMCI.html#x6-130002.1.4">Custom Environments and Commands</a></span>
-<br /><span class="subsectionToc" >2.1.5  <a 
-href="InterfacingwithSetMCI.html#x6-140002.1.5">Supervisor</a></span>
-<br /><span class="subsectionToc" >2.1.6  <a 
-href="InterfacingwithSetMCI.html#x6-150002.1.6">Reviewer</a></span>
-<br /><span class="subsectionToc" >2.1.7  <a 
-href="InterfacingwithSetMCI.html#x6-160002.1.7">Table of Contents</a></span>
+<html><head><title>Configuring the Document</title>
+<meta charset="utf-8"/>
+<meta content="lms-WebBook" name="generator"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link href="https://github.com/dTmC0945/Wb-LMS-WebBook-Infrastructure/raw/main/logos/lms.ico" rel="icon" type="image/x-icon"/>
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      jax: ["input/TeX", "output/HTML-CSS"],
+      extensions: ["tex2jax.js"],
+      "HTML-CSS": { preferredFont: "TeX", availableFonts: ["STIX","TeX"] },
+      tex2jax: { inlineMath: [ ["$", "$"], ["\\(","\\)"] ], displayMath: [ ["$$","$$"], ["\\[", "\\]"] ], processEscapes: true, ignoreClass: "tex2jax_ignore|dno" },
+      TeX: { noUndefined: { attributes: { mathcolor: "red", mathbackground: "#FFEEEE", mathsize: "90%" } } },
+      messageStyle: "none"
+    });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js" type="text/javascript"></script>
+<link href="./pagefind/pagefind-component-ui.css" rel="stylesheet"/>
+<script src="./pagefind/pagefind-component-ui.js" type="text/javascript"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/style/latinmodern-mono.css" rel="stylesheet"/>
+<link href="https://cdn.datatables.net/v/dt/dt-3.1.5/datatables.min.css" rel="stylesheet"/>
+<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/datatables.min.js"></script>
+<link href="flatweb.css" rel="stylesheet" type="text/css"/>
+<script src="flatweb.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<link href="style-code/gruvbox-light-hard.min.css" id="code-style" rel="stylesheet"/>
+<script src="https://unpkg.com/highlightjs-copy/dist/highlightjs-copy.min.js"></script>
+<link href="https://unpkg.com/highlightjs-copy/dist/highlightjs-copy.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300italic,400italic,500,500italic,700,700italic,900italic,900" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/latex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/matlab.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/dockerfile.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/cmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/makefile.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/markdown.min.js"></script>
+</head><page>
+<nav class="wide">
+<div class="header">
+<div class="header-left">
+<span class="header-lecture-grade">Reference Manual</span>
+<span class="header-lecture-name">mcidoc Student Documentation</span>
+<span class="header-webBook">WebBook 2.1</span></div>
+<div class="header-right">
+<span class="header-version">Updated: 2026.12.04 at 06:34:44</span>
+<span class="header-chapter">Configuring the Document</span>
 </div>
-<!--l. 209--><p class="noindent" >
-                                                                                
-                                                                                
+</div>
+<div class="toc">
+<div class="toc-links">
+<a href="https://github.com/dTmC0945" title="Lecturer GitHub Repo"><i class="fab fa-github" style="font-size:20px"></i></a><a href="https://scholar.google.com/citations?view_op=list_works\&amp;hl=en\&amp;user=lxQGADMAAAAJ" title="Lecturer Google Scholar Page"><i class="fa-brands fa-google-scholar" style="font-size:20px"></i></a><a href="https://www.researchgate.net/profile/Daniel-Mcguiness-2" title="Lecturer ResearchGate Account"><i class="fa-brands fa-researchgate" style="font-size:20px"></i></a><a href="https://dtmc0945.github.io/Th-MCI-Thesis-Topics/" title="Lecturer Thesis Ideas for B.Sc and M.Sc"><i class="fa-solid fa-book" style="font-size:20px"></i></a><a href="https://github.com/dTmC0945/C-MCI-LaTeX-Class-mcidoc/tree/main" title="mcidoc LaTeX Standard"><i class="fa-regular fa-file-lines" style="font-size:20px"></i></a></div><hr/>
+<span class="chapterToc"><span class="number">1</span><span class="title"><a href="index.html">Introduction</a></span></span><span class="sectionToc"><span class="number">1.1</span><span class="title"><a href="index.html">An Overview of mciDoc</a></span></span><span class="subsectionToc"><span class="number">1.1.1</span><span class="title"><a href="index.html">Purpose of Making</a></span></span><span class="subsectionToc"><span class="number">1.1.2</span><span class="title"><a href="index.html">Reading the Commands and Environments</a></span></span><span class="subsectionToc"><span class="number">1.1.3</span><span class="title"><a href="index.html">Currently Supported Formats</a></span></span><span class="subsectionToc"><span class="number">1.1.4</span><span class="title"><a href="index.html">Important Notice</a></span></span><span class="chapterToc"><span class="number">2</span><span class="title"><a href="ConfiguringTheDocument.html">Configuring the Document</a></span></span><span class="sectionToc"><span class="number">2.1</span><span class="title"><a href="ConfiguringTheDocument.html">Interfacing with SetMCI</a></span></span><span class="subsectionToc"><span class="number">2.1.1</span><span class="title"><a href="ConfiguringTheDocument.html">Global Options</a></span></span><span class="subsectionToc"><span class="number">2.1.2</span><span class="title"><a href="ConfiguringTheDocument.html">Thesis Specific Options</a></span></span><span class="subsectionToc"><span class="number">2.1.3</span><span class="title"><a href="ConfiguringTheDocument.html">Custom Environments and Commands</a></span></span><span class="subsectionToc"><span class="number">2.1.4</span><span class="title"><a href="ConfiguringTheDocument.html">Supervisor</a></span></span><span class="subsectionToc"><span class="number">2.1.5</span><span class="title"><a href="ConfiguringTheDocument.html">Reviewer</a></span></span><span class="subsectionToc"><span class="number">2.1.6</span><span class="title"><a href="ConfiguringTheDocument.html">Table of Contents</a></span></span><span class="sectionToc"><span class="number">2.2</span><span class="title"><a href="ConfiguringTheDocument.html">Writing a Report</a></span></span><span class="subsectionToc"><span class="number">2.2.1</span><span class="title"><a href="ConfiguringTheDocument.html">Handling of Student Names</a></span></span>
+<div class="nav-footer">
+<div class="nav-footer-left">
+<span class="nav-footer-lecture">Daniel T. McGuiness, Ph.D</span>
+<span class="nav-footer-webBook">2026.12.04 at 06:34:44</span>
+</div>
+</div><p class="nav-comments">The website you are viewing is auto-generated using lms-WebBook.</p>
+</div></nav><article class="chapter">
+<div class="crosslinks-wrapper wrapper-outer">
+<div class="color-partial"></div>
+<div class="color-half"></div>
+<div class="color-full"></div>
+<nav class="crosslinks-top wrapper-inner">
+<span class="nav-button"><i class="fa-solid fa-caret-right"></i><a class="nav-link" href=""></a></span>
+<span class="nav-button"><i class="fa-solid fa-caret-left"></i><a class="nav-link" href="index.html">Introduction</a></span>
+<span class="nav-button"><i class="fa-solid fa-caret-up"></i><a class="nav-link" href="index.html">Introduction</a></span>
+<span class="nav-button"><a href="index.html" rel="index" title="Visit Entry Point"><i class="fa-solid fa-table-list"></i>
+<span class="nav-info">Visit Index Page</span></a></span><span class="nav-button"><a href="Index.html" rel="index" title="Visit Material GitHub Repo"><i class="fa-brands fa-git-alt"></i>
+<span class="nav-info">Visit Material GitHub Repo</span></a></span>
+</nav>
+</div>
+<div class="outline-2" id="outline-container-org36df7e7"><div class="chapter-header"><h2 id="org36df7e7"><a class="copiable-link" href="ConfiguringTheDocument.html#org36df7e7"> ¶</a><span class="number">Chapter 2</span><span class="title">Configuring the Document</span></h2></div>
+<div class="outline-text-2" id="text-2">
+<p>
+The entire configuration is handled by the single command <code class="verb">\SetMCI</code> invoked once
+which the end user can change the behaviour of the document by setting specific
+keys defined within.
 </p>
-<div class="crosslinks-bottom"><span class="nav-inactive"><span class="nav-next">NEXT</span></span> <a 
-href="Introduction.html" ><span class="nav-prev">PREV</span></a><a 
-href="Introduction.html#tailIntroduction.html" ><span class="nav-prev-tail">PREV-TAIL</span></a><a 
-href="ConfiguringtheDocument.html" ><span class="nav-front">FRONT</span></a><a 
-href="temp.html#ConfiguringtheDocument.html" ><span class="nav-up">UP</span></a></nav><a 
- id="tailConfiguringtheDocument.html"></a> </div> <div class="footer"> <div class="footer-left"><span class="footer-lecture">Daniel McGuiness</span> 
-<span class="footer-webBook"><span id="bold" style="font-weight:bold;">Last Updated:</span> 1.7.2026, at 11:35.</span> </div> </div> </div> <div class="author-notes"><span class="note">Authors Note </span><span class="text">The website you are
-viewing is auto-generated using ParSnip and therefore subject to slight errors in typography and
-formatting. When in doubt, please consult the LectureBook. </span></div>  
-</body> 
-</html>
+<p>
+The accesible options changes depending on the <code class="verb">state</code> the <code class="verb">mcidoc</code> is in whereas
+some options are <b>global</b> and are accesible across all <code class="verb">states</code> of <code class="verb">mcidoc.cls</code>.
+</p>
+</div>
+<div class="outline-3" id="outline-container-orgb088d55"><div class="section-header"><h3 id="orgb088d55"><a class="copiable-link" href="ConfiguringTheDocument.html#orgb088d55"> ¶</a><span class="number">2.1</span><span class="title">Interfacing with SetMCI</span></h3></div>
+<div class="outline-text-3" id="text-2-1">
+<p>
+Let's now look at how <code class="verb">SetMCI</code> behaves with the end user and of course the
+document is changed.
+</p>
+<p>
+Before options for the <code class="verb">SetMCI</code> are described, it is worth explaining the slight
+notational information used in defining this command.
+</p>
+<p>
+For most, if not all, options given by <code class="verb">SetMCI</code> are defined either as <code class="verb">set</code> or <code class="verb">unset</code>
+unless specified otherwise within the documentation.
+</p>
+<ul class="org-ul">
+<li>If a feature is <code class="verb">set</code> by default, then the option will be executed as long as
+the user does not alter its value to <code class="verb">unset</code>.</li>
+<li>Conversely, if a <code class="verb">SetMCI</code> value is <code class="verb">unset</code>, then it will not show in the document
+or alter anything within the document as long as the user does not change its
+behavior.</li>
+</ul>
+<table class="org-tbl" id="">
+<figcaption class="caption"><span class="id">Table 1:</span> <span class="content">Available options</span></figcaption>
+<colgroup>
+<col class="org-left"/>
+<col class="org-left"/>
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">Property</td>
+<td class="org-left">Result</td>
+</tr>
+<tr>
+<td class="org-left"><code class="verb">set</code></td>
+<td class="org-left">Enable a feature</td>
+</tr>
+<tr>
+<td class="org-left"><code class="verb">unset</code></td>
+<td class="org-left">Disable a feature</td>
+</tr>
+</tbody>
+</table>
+<p>
+Some options on the other hand can take different values which are explained
+in detail where they are relevant.
+</p>
+<p>
+Throughout the documentation, various configuration to the <code class="verb">SetMCI</code> command is
+given in the form of <code class="verb">/root/parent/child</code> for clarity.
+</p>
+<p>
+For example the <code class="verb">/Thesis/Supervisor/Postfix</code> option can be invoked in the
+documentation as such:
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><div class="code-wrapper"><pre><code class="language-latex">...
+<span class="org-font-latex-sedate">\SetMCI</span><span class="org-rainbow-delimiters-depth-1">{</span>
+  Thesis = <span class="org-rainbow-delimiters-depth-2">{</span>
+    Supervisor = <span class="org-rainbow-delimiters-depth-3">{</span>
+      Postfix = <span class="org-rainbow-delimiters-depth-4">{}</span>,
+    <span class="org-rainbow-delimiters-depth-3">}</span>,
+  <span class="org-rainbow-delimiters-depth-2">}</span>,
+<span class="org-rainbow-delimiters-depth-1">}</span>
+...
+</code></pre></div>
+<p>
+where <code class="verb">...</code> designates the code prior and after the <code class="verb">SetMCI</code> command, and <code class="verb">\{\}</code> is
+where the value is entered.
+</p>
+<p>
+Alternativey, the option <code class="verb">/Degree</code> can be set as follows:
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><div class="code-wrapper"><pre><code class="language-latex">...  <span class="org-font-latex-sedate">\SetMCI</span><span class="org-rainbow-delimiters-depth-1">{</span> Degree = <span class="org-rainbow-delimiters-depth-2">{}</span>, <span class="org-rainbow-delimiters-depth-1">}</span> ...
+</code></pre></div>
+<p>
+where again, <code class="verb">...</code> designates the code prior and after the <code class="verb">\SetMCI</code> command, and <code class="verb">{}</code>
+is where the value is entered.
+</p>
+<dl class="def-block block-major info-block" id=""><a class="copiable-link" href="" id=""> ¶</a>
+<dt class="def-line"> <span class="upper"> <span class="header"> <b>Information : </b></span> <span class="title"> Overriding Defaults </span> </span> <input class="body-button" type="button" value="Show/Hide"/> </dt> <dd class="body" style="display: block;">
+<p>
+</p>
+<p>
+In the case of a value is given to a <code class="verb">key</code> (i.e., setting <code class="verb">Postfix</code> to <code class="verb">{}</code>), that
+value, irregardless it being empty, will override whatever was defined as
+default.
+</p>
+<p>
+Therefore, if the end user requires the default values, it is better to not
+invoke the key in the first place.
+</p>
+</dd></dl>
+</div>
+<div class="outline-4" id="outline-container-org8dcd205"><div class="subsection-header"><h4 id="org8dcd205"><a class="copiable-link" href="ConfiguringTheDocument.html#org8dcd205"> ¶</a><span class="number">2.1.1</span><span class="title">Global Options</span></h4></div>
+<div class="outline-text-4" id="text-2-1-1">
+<p>
+The following options are available across different states:
+</p>
+<p>
+<b>TeXnician's Note:</b> These options are defined as <code class="verb">\Global@</code> prefix.
+</p>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Degree</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Sets the <b>Degree</b> of the document which can change some subtitles of the
+documentation.
+</p>
+<p>
+Current supported values are: <code class="verb">BSc</code>, <code class="verb">MSc</code>.
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><pre><code class="language-latex">...
+<span class="org-font-latex-sedate">\SetMCI</span><span class="org-rainbow-delimiters-depth-1">{</span>
+  ...
+  Degree = <span class="org-rainbow-delimiters-depth-2">{</span>B.Sc<span class="org-rainbow-delimiters-depth-2">}</span>,
+  ...
+<span class="org-rainbow-delimiters-depth-1">}</span>
+...
+</code></pre>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Language</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Sets the <b>Language</b> of the document which changes the typographical rules
+of the document and correctly sets the document titles and labels.
+v
+Current supported values are: <code class="verb">EN</code> (english), <code class="verb">DE</code> (german).
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Department</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Sets the <b>Deparment</b> of the document.
+</p>
+<p>
+Current supported values are: <code class="verb">MECH</code> (Mechatronics).
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/StudentID</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Sets the <b>Student Number</b> (i.e., Matrikelnummer) of the document.
+</p>
+<p>
+As it is a FH, the number <b>must</b> begin with the digit <code class="verb">5</code>. 
+</p>
+</dd></dl>
+</div>
+</div>
+<div class="outline-4" id="outline-container-orga4ea52d"><div class="subsection-header"><h4 id="orga4ea52d"><a class="copiable-link" href="ConfiguringTheDocument.html#orga4ea52d"> ¶</a><span class="number">2.1.2</span><span class="title">Thesis Specific Options</span></h4></div>
+<div class="outline-text-4" id="text-2-1-2">
+<p>
+The following options are used in the thesis mode only. Some options may have
+the same name as other states. In those cases, these options will only be
+described under the parent option in which they were invoked.
+</p>
+<p>
+The following are the global options for the <code class="verb">Thesis</code> state:
+</p>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Title</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Set the title for the Thesis.
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><pre><code class="language-latex">Title          = <span class="org-rainbow-delimiters-depth-1">{</span>Engineering: Science of Ponzi-Scheme?<span class="org-rainbow-delimiters-depth-1">}</span>,<span class="org-comment">%</span>
+</code></pre>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/StudyProgram</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Set the study program for the Thesis. This option is generally made for future
+proofing as depending on what degree you are taking the <code class="verb">\SetMCI</code> will default to
+<b>Mechatonics</b>.
+</p>
+</dd></dl>
+<div class="block-minor warning"><div class="body"><p>
+Please find the appropiate Study Program information prior to submtting your
+thesis.
+</p>
+</div></div>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Location</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Set the location in which <code class="verb">Preclusion from Public Access</code>, and <code class="verb">Declaration In
+Lieu of Oath</code> are signed.
+</p>
+<p>
+Default is <code class="verb">Innsbruck</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Date</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Set the date in which <code class="verb">Preclusion from Public Access</code>, and <code class="verb">Declaration In
+Lieu of Oath</code> are signed.
+</p>
+<p>
+Default is the date in which the document is compiled.
+</p>
+<p>
+To change it the user can enter a date in the form <code class="verb">{DD.MM.YYYY}</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Embargo</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Set the end date for the embargo of the thesis.
+</p>
+<p>
+The entered date must be in the format <code class="verb">dd.mm.yyyy</code>.
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<p>
+Some students may like to do a certain part of their studies abroad, which makes
+it so that they become a <b>double degree student</b>. In which case the way the thesis
+is shaped becomes slightly different.
+</p>
+<p>
+Below are the specific options for the <b>Double Degree</b> studentship
+</p>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Double-Degree</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Activates options specific to the double degree programme.
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Double-Degree/Institution</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Enters the institution name and its default programme.
+</p>
+<p>
+Currently only two are supported.
+</p>
+<dl class="org-dl">
+<dt><code class="verb">ASU</code></dt><dd><p>
+Appalachian State University for the Degree
+</p>
+<blockquote>
+<p>
+Engineering Physics (M.Sc)
+</p>
+</blockquote></dd>
+<dt><code class="verb">ESILV</code></dt><dd><p>
+Ecole Supérieure d’Ingénieurs Léonard de Vinci for the Degree
+</p>
+<blockquote>
+<p>
+Modeling &amp; Computational Mechanics (M.Sc)
+</p>
+</blockquote></dd>
+</dl>
+<p>
+Default is <code class="verb">unset</code> and these values are <b>hard-coded</b> and no other values will be
+accepted.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Double-Degree/Supervisor</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Enters the supervisor institution of the external.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Double-Degree/Supervisor/Prefix</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Enters the supervisor institution of the external.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Double-Degree/Supervisor/Postfix</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Enters the supervisor institution of the external.
+</p>
+</dd></dl>
+<p>
+For example, A student called <b>Arnold Winter</b> with a student number <b>1234123452</b> who
+is doing a M.Sc in <b>Mechatronics &amp; Smart Technologies</b> here at MCI is going to do
+a double-degree program at <b>Appalachian State University</b> (ASU), with student ID
+34253425, under the supervision of <b>Prof. Thevenin Norton, Ph.D</b> with the topic
+title of <b>Digression on Circuits: Why do we call them circuits?</b>
+</p>
+<p>
+In house at MCI his supervisor is called <b>Archibald Connor</b>. Based on this the
+student would have to enter the following settings to <code class="verb">\SetMCI{..}</code>.
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><div class="code-wrapper"><pre><code class="language-latex"><span class="org-font-latex-sedate">\SetMCI</span><span class="org-rainbow-delimiters-depth-1">{</span><span class="org-comment">%
+</span>  <span class="org-comment">%--
+</span>  StudentName    = <span class="org-rainbow-delimiters-depth-2">{</span><span class="org-comment">%
+</span>    Prefix       = <span class="org-rainbow-delimiters-depth-3">{}</span>,<span class="org-comment">%
+</span>    Name         = <span class="org-rainbow-delimiters-depth-3">{</span>Arnold Winter<span class="org-rainbow-delimiters-depth-3">}</span>,<span class="org-comment">%
+</span>    Postfix      = <span class="org-rainbow-delimiters-depth-3">{}</span>,<span class="org-comment">% 
+</span>  <span class="org-rainbow-delimiters-depth-2">}</span>,<span class="org-comment">% 
+</span>  <span class="org-comment">%        
+</span>  StudentID      = <span class="org-rainbow-delimiters-depth-2">{</span>1234123452<span class="org-rainbow-delimiters-depth-2">}</span>,<span class="org-comment">%
+</span>  Degree         = <span class="org-rainbow-delimiters-depth-2">{</span>MSc<span class="org-rainbow-delimiters-depth-2">}</span>,<span class="org-comment">%   
+</span>  Language       = EN,<span class="org-comment">%   
+</span>  Department     = MECH,<span class="org-comment">%
+</span>  Title          = <span class="org-rainbow-delimiters-depth-2">{</span>Digression on Circuits: Why do we call them circuits?<span class="org-rainbow-delimiters-depth-2">}</span>,<span class="org-comment">%
+</span>  <span class="org-comment">% 
+</span>  Thesis = <span class="org-rainbow-delimiters-depth-2">{</span> <span class="org-comment">%         
+</span>    <span class="org-comment-delimiter">%% </span><span class="org-comment">
+</span>    DoubleDegree = <span class="org-rainbow-delimiters-depth-3">{</span><span class="org-comment">%
+</span>      Institution = <span class="org-rainbow-delimiters-depth-4">{</span>ASU<span class="org-rainbow-delimiters-depth-4">}</span>,<span class="org-comment">%
+</span>      StudentID = <span class="org-rainbow-delimiters-depth-4">{</span>34253425<span class="org-rainbow-delimiters-depth-4">}</span>,<span class="org-comment">%
+</span>      Supervisor = <span class="org-rainbow-delimiters-depth-4">{</span><span class="org-comment">%
+</span>        Prefix  = <span class="org-rainbow-delimiters-depth-5">{</span>Prof.<span class="org-rainbow-delimiters-depth-5">}</span>,<span class="org-comment">% 
+</span>        Name    = <span class="org-rainbow-delimiters-depth-5">{</span>Thevenin Norton<span class="org-rainbow-delimiters-depth-5">}</span>,<span class="org-comment">%
+</span>        Postfix = <span class="org-rainbow-delimiters-depth-5">{</span>Ph.D<span class="org-rainbow-delimiters-depth-5">}</span>,<span class="org-comment">% 
+</span>      <span class="org-rainbow-delimiters-depth-4">}</span><span class="org-comment">%
+</span>    <span class="org-rainbow-delimiters-depth-3">}</span>,<span class="org-comment">%    
+</span>    Supervisor     = <span class="org-rainbow-delimiters-depth-3">{</span><span class="org-comment">%  
+</span>      Prefix  = <span class="org-rainbow-delimiters-depth-4">{}</span>,<span class="org-comment">%   
+</span>      Name    = <span class="org-rainbow-delimiters-depth-4">{</span>Archibald Connor<span class="org-rainbow-delimiters-depth-4">}</span>,<span class="org-comment">%
+</span>      Postfix = <span class="org-rainbow-delimiters-depth-4">{}</span>,<span class="org-comment">% 
+</span>    <span class="org-rainbow-delimiters-depth-3">}</span>,<span class="org-comment">%
+</span>  ...
+  <span class="org-rainbow-delimiters-depth-2">}</span>,     
+<span class="org-rainbow-delimiters-depth-1">}</span>  
+</code></pre></div>
+</div>
+</div>
+<div class="outline-4" id="outline-container-org9ffaec3"><div class="subsection-header"><h4 id="org9ffaec3"><a class="copiable-link" href="ConfiguringTheDocument.html#org9ffaec3"> ¶</a><span class="number">2.1.3</span><span class="title">Custom Environments and Commands</span></h4></div>
+<div class="outline-text-4" id="text-2-1-3">
+<p>
+There are a few commands and environments defined specifically for the <code class="verb">Thesis</code>
+class which are as follows:
+</p>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Environment: </span>
+<span><strong class="def-name">Abstract</strong>
+<var class="def-var-arguments">language</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Generate an abstract after <b>Declaration in Lieu of Oath</b> if <b>Acknowledgements</b>
+is not inserted, else the abstract is inserted right after <b>Acknowledgements</b>.
+</p>
+<p>
+The abstract(s) is/are printed before the main Table of contents.
+</p>
+<p>
+The mandatory argument <code class="verb">{language}</code> controls which language is used. Currently
+<code class="verb">EN</code> and <code class="verb">DE</code> are supported. Based on the chosen <code class="verb">/Language</code>, The following actions
+are taken.
+</p>
+<ol class="org-ol">
+<li>If English is chosen (<code class="verb">EN</code>), then only the English abstract is printed with
+the title <b>Abstract</b>.</li>
+<li><p>
+If German is chosen (<code class="verb">DE</code>), then first the German abstract with the title
+<b>Zusammenfassung</b> is printed, then the English abstract is printed with
+the title <b>Abstract</b> is printed.
+</p>
+<p>
+<b>NOTE:</b> This is a <b>mandatory</b> environment.
+</p>
+<p>
+<b>TeXnician's Note:</b> Abstracts are written to external files with the name
+<code class="verb">aux-\jobname-abstract-&lt;lang&gt;.abs</code> where <code class="verb">&lt;lang&gt;</code> is the lowercase of <code class="verb">/Language</code>.
+The printing of this is achieved by the <code class="verb">\VerbatimOut</code> to preserve the user
+entered macros.
+</p></li>
+</ol>
+</dd></dl>
+</div>
+</div>
+<div class="outline-4" id="outline-container-org8f4cdc3"><div class="subsection-header"><h4 id="org8f4cdc3"><a class="copiable-link" href="ConfiguringTheDocument.html#org8f4cdc3"> ¶</a><span class="number">2.1.4</span><span class="title">Supervisor</span></h4></div>
+<div class="outline-text-4" id="text-2-1-4">
+<p>
+Supervisor is the primary person when the student is conducting their
+thesis. This person can be an internal (i.e., MCI Lecturer, Researcher) or could
+be someone from a company.
+</p>
+<p>
+An example of this options is shown as below:
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><div class="code-wrapper"><pre><code class="language-latex">...
+Supervisor     = <span class="org-rainbow-delimiters-depth-1">{</span><span class="org-comment">%  
+</span>  Company = <span class="org-rainbow-delimiters-depth-2">{</span>Ministry of Sillyputty<span class="org-rainbow-delimiters-depth-2">}</span>, <span class="org-comment">% &lt;- The company of the supervisor
+</span>  Prefix  = <span class="org-rainbow-delimiters-depth-2">{</span>Dipl-Eng.<span class="org-rainbow-delimiters-depth-2">}</span>,  
+  Name    = <span class="org-rainbow-delimiters-depth-2">{</span>Colin Devon<span class="org-rainbow-delimiters-depth-2">}</span>, 
+  Postfix = <span class="org-rainbow-delimiters-depth-2">{</span>M.Sc<span class="org-rainbow-delimiters-depth-2">}</span>,
+<span class="org-rainbow-delimiters-depth-1">}</span>,<span class="org-comment">%     
+</span>...
+</code></pre></div>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Supervisor/Company</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Inserts the company name which the supervisor belongs to. This option should
+only be used if the supervisor is <b>outside</b> MCI as using this option will
+require the insertion of the <a href="ConfiguringTheDocument.html#orgeab4e25">Reviewer</a> option as well.
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Supervisor/Prefix</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints prefix honorifics for the supervisor, if there is any. For example
+titles such as Dr. or Dipl-Eng should be added here.
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Supervisor/Name</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints the name of the supervisor. 
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Supervisor/Postfix</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints post honorifics of the supervisor. For example, titles such as Ph.D,
+B.Sc, M.Sc or anything similar should be added here
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+</div>
+</div>
+<div class="outline-4" id="outline-container-orgeab4e25"><div class="subsection-header"><h4 id="orgeab4e25"><a class="copiable-link" href="ConfiguringTheDocument.html#orgeab4e25"> ¶</a><span class="number">2.1.5</span><span class="title">Reviewer</span></h4></div>
+<div class="outline-text-4" id="text-2-1-5">
+<p>
+Reviewer is the examiner when the student is conducting their thesis
+with a company. The reviewer can be considered as a liason between the
+student and the MCI.
+</p>
+<p>
+An example usage of this is shown below
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><div class="code-wrapper"><pre><code class="language-latex">...             <span class="org-comment">% &lt;- Previously the Supervisor was
+</span>...             <span class="org-comment">% defined so we add the Reviewer
+</span>Reviewer     = <span class="org-rainbow-delimiters-depth-1">{</span><span class="org-comment">%  
+</span>     Prefix     = <span class="org-rainbow-delimiters-depth-2">{</span>Rev.<span class="org-rainbow-delimiters-depth-2">}</span>,
+     Name       = <span class="org-rainbow-delimiters-depth-2">{</span>Ted Marshall<span class="org-rainbow-delimiters-depth-2">}</span>,
+     Postfix    = <span class="org-rainbow-delimiters-depth-2">{</span>Esq.<span class="org-rainbow-delimiters-depth-2">}</span>,  
+   <span class="org-rainbow-delimiters-depth-1">}</span>,<span class="org-comment">%
+</span>...
+</code></pre></div>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Reviewer/Prefix</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints prefix honorifics for the Reviewer, if there is any. For example titles
+such as Dr. or Dipl-Eng should be added here.
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Reviewer/Name</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints the name of the reviewer. 
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/Reviewer/Postfix</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints post honorifics of the reviewer. For example, titles such as Ph.D
+should be added here
+</p>
+<p>
+Default is <code class="verb">unset</code>.
+</p>
+</dd></dl>
+</div>
+</div>
+<div class="outline-4" id="outline-container-org854a06d"><div class="subsection-header"><h4 id="org854a06d"><a class="copiable-link" href="ConfiguringTheDocument.html#org854a06d"> ¶</a><span class="number">2.1.6</span><span class="title">Table of Contents</span></h4></div>
+<div class="outline-text-4" id="text-2-1-6">
+<p>
+Allows the control of how the table of contents is printed.
+</p>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/ToC/Primary</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints the main Table of Contents. Default is <code class="verb">set</code> and is the first table of
+content to be printed right after the abstract.
+</p>
+<p>
+Default is <code class="verb">set</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/ToC/Figures</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints the <b>List of Figures</b> right after Table of Contents on a newpage.
+</p>
+<p>
+Default is <code class="verb">set</code>.
+</p>
+<p>
+If user has no figures within their document, this should changed to <code class="verb">unset</code>.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Thesis/ToC/Tables</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+Prints the <b>List of Tables</b> right after <b>Contents</b> on a newpage if
+<code class="verb">/Thesis/ToC/Figures</code> is <code class="verb">unset</code> or right after <code class="verb">/Thesis/ToC/Figures</code> and on the
+same page if space if available.
+</p>
+<p>
+Default is <code class="verb">set</code>.
+</p>
+<p>
+If user has no table within their document, this should changed to <code class="verb">unset</code>.
+</p>
+</dd></dl>
+</div>
+</div>
+</div>
+<div class="outline-3" id="outline-container-org79e67c9"><div class="section-header"><h3 id="org79e67c9"><a class="copiable-link" href="ConfiguringTheDocument.html#org79e67c9"> ¶</a><span class="number">2.2</span><span class="title">Writing a Report</span></h3></div>
+<div class="outline-text-3" id="text-2-2">
+<p>
+Writing a good report is an invaluable skill as an engineer as it allows anyone
+to read your work understand and make conclusions out of it.
+</p>
+<p>
+To help with writing, and to remove arduous work in regards to working with a
+template each time, <code class="verb">mcidoc</code> comes with the <code class="verb">Report</code> state to help with the
+preperation process.
+</p>
+<div class="block-minor knowledge"><div class="body"><p>
+This state shares significant style with the <code class="verb">Thesis</code> state with deviations on the
+title page and the way student names are handled.
+</p>
+</div></div>
+<p>
+Below are the relevant options and the command directories supported.
+</p>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Report</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+The command directory where all <code class="verb">Report</code> based configurations are set. As this is
+a state variable, this option should not be used if there are other states
+invoked within <code class="verb">\SetMCI</code> (i.e., don't invoke <code class="verb">Thesis</code> options with <code class="verb">Report</code> options)
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Report/Lecture</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+The name of the lecture the assignment belongs to. When writing the name, omit
+the degree level as that option is already given by the <code class="verb">/Degree</code>. This is user
+given and can be any string value.
+</p>
+</dd></dl>
+<dl class="first-deffn def-block"><a class="copiable-link" href="ConfiguringTheDocument.html#index-insert_002dfor_002dyank"> ¶</a><dt class="def-line" id="index-insert_002dfor_002dyank"><span class="category-def">Option: </span>
+<span><strong class="def-name">/Report/Type</strong>
+<var class="def-var-arguments">[...]</var></span><input class="body-button" type="button" value="Show/Hide"/></dt><dd>
+<p>
+The type of the assignment belonging to a lecture given in <code class="verb">/Report/Lecture</code>. This
+is user given and can be any string value.
+</p>
+</dd></dl>
+</div>
+<div class="outline-4" id="outline-container-org64501bb"><div class="subsection-header"><h4 id="org64501bb"><a class="copiable-link" href="ConfiguringTheDocument.html#org64501bb"> ¶</a><span class="number">2.2.1</span><span class="title">Handling of Student Names</span></h4></div>
+<div class="outline-text-4" id="text-2-2-1">
+<p>
+An interesting point worth mentioning is that some assignments are <b>individual</b>
+whereas some assingments are <b>group</b> based and to accomodate that feature the
+global <code class="verb">/StudentName</code> option behaviour is altered. To give an example on how this
+is functioned let's have a look at two possible examples on how this is used.
+</p>
+</div>
+<div class="outline-5" id="outline-container-org81aab1e"><div class="subsubsection-header"><h5 id="org81aab1e"><a class="copiable-link" href="ConfiguringTheDocument.html#org81aab1e"> ¶</a><span class="number">2.2.1.1</span><span class="title">Individual Assignment</span></h5></div>
+<div class="outline-text-5" id="text-2-2-1-1">
+<p>
+First we will have a look at Jason Brigham and his assignment for <i>M.Sc Drive
+Systems</i>. After reading the assingment instructions given by the instructor he
+sets the <code class="verb">\SetMCI</code> to the following configuration:
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><div class="code-wrapper"><pre><code class="language-latex"><span class="org-font-latex-sedate">\SetMCI</span><span class="org-rainbow-delimiters-depth-1">{</span><span class="org-comment">%  
+</span>  StudentName    = <span class="org-rainbow-delimiters-depth-2">{</span><span class="org-comment">%
+</span>    Prefix       = <span class="org-rainbow-delimiters-depth-3">{}</span>,
+    Name         = <span class="org-rainbow-delimiters-depth-3">{</span>Jason Brigham<span class="org-rainbow-delimiters-depth-3">}</span>,
+    Postfix      = <span class="org-rainbow-delimiters-depth-3">{</span>B.Sc<span class="org-rainbow-delimiters-depth-3">}</span>,
+  <span class="org-rainbow-delimiters-depth-2">}</span>,<span class="org-comment">%
+</span>  StudentID      = <span class="org-rainbow-delimiters-depth-2">{</span>2314808<span class="org-rainbow-delimiters-depth-2">}</span>,
+  Degree         = <span class="org-rainbow-delimiters-depth-2">{</span>MSc<span class="org-rainbow-delimiters-depth-2">}</span>,   
+  Language       = <span class="org-rainbow-delimiters-depth-2">{</span>EN<span class="org-rainbow-delimiters-depth-2">}</span>,   
+  Department     = <span class="org-rainbow-delimiters-depth-2">{</span>MECH<span class="org-rainbow-delimiters-depth-2">}</span>,
+  Title          = <span class="org-rainbow-delimiters-depth-2">{</span>On the Study of Different \&amp; Rotor Geometry Configurations<span class="org-rainbow-delimiters-depth-2">}</span>,
+  <span class="org-comment">% 
+</span>  Report = <span class="org-rainbow-delimiters-depth-2">{</span> 
+    Lecture = <span class="org-rainbow-delimiters-depth-3">{</span>Drive Systems<span class="org-rainbow-delimiters-depth-3">}</span>,
+    Type    = <span class="org-rainbow-delimiters-depth-3">{</span>Assignment A Report<span class="org-rainbow-delimiters-depth-3">}</span>,
+  <span class="org-rainbow-delimiters-depth-2">}</span>, 
+<span class="org-rainbow-delimiters-depth-1">}</span>             
+</code></pre></div>
+</div>
+</div>
+<div class="outline-5" id="outline-container-org64aa71a"><div class="subsubsection-header"><h5 id="org64aa71a"><a class="copiable-link" href="ConfiguringTheDocument.html#org64aa71a"> ¶</a><span class="number">2.2.1.2</span><span class="title">Group Assignment</span></h5></div>
+<div class="outline-text-5" id="text-2-2-1-2">
+<p>
+In a laboratory settings it is always important to work together and this goes
+for everyone who is working as a group. Here Jason Brigham, Alice Newhan,
+Ronaldo Wisili are working on a common Lab report for <i>B.Sc Drive Technology</i>. For
+this group the following <code class="verb">\SetMCI</code> configuration will work:
+</p>
+<div class="code-header"> <span class="code-language">latex</span> </div><div class="code-wrapper"><pre><code class="language-latex"><span class="org-font-latex-sedate">\SetMCI</span><span class="org-rainbow-delimiters-depth-1">{</span><span class="org-comment">%  
+</span>  StudentName    = <span class="org-rainbow-delimiters-depth-2">{</span><span class="org-comment">%
+</span>    Name         = <span class="org-rainbow-delimiters-depth-3">{</span>Jason Brigham, Alice Newhan, Ronaldo Wisili<span class="org-rainbow-delimiters-depth-3">}</span>,
+  <span class="org-rainbow-delimiters-depth-2">}</span>,<span class="org-comment">%
+</span>  StudentID      = <span class="org-rainbow-delimiters-depth-2">{</span>2314808, 2315014, 2315002<span class="org-rainbow-delimiters-depth-2">}</span>,
+  Degree         = <span class="org-rainbow-delimiters-depth-2">{</span>BSc<span class="org-rainbow-delimiters-depth-2">}</span>,   
+  Language       = <span class="org-rainbow-delimiters-depth-2">{</span>EN<span class="org-rainbow-delimiters-depth-2">}</span>,   
+  Department     = <span class="org-rainbow-delimiters-depth-2">{</span>MECH<span class="org-rainbow-delimiters-depth-2">}</span>,
+  Title          = <span class="org-rainbow-delimiters-depth-2">{</span>On the Study of Different \&amp; Rotor Geometry Configurations<span class="org-rainbow-delimiters-depth-2">}</span>,
+  <span class="org-comment">% 
+</span>  Report = <span class="org-rainbow-delimiters-depth-2">{</span> 
+    Lecture = <span class="org-rainbow-delimiters-depth-3">{</span>Drive Technology<span class="org-rainbow-delimiters-depth-3">}</span>,
+    Type    = <span class="org-rainbow-delimiters-depth-3">{</span>Laboratory Report<span class="org-rainbow-delimiters-depth-3">}</span>,
+  <span class="org-rainbow-delimiters-depth-2">}</span>, 
+<span class="org-rainbow-delimiters-depth-1">}</span>             
+</code></pre></div>
+<p>
+An important point worth mentioning is that the options <code class="verb">/StudentName/Prefix</code> and
+<code class="verb">/StudentName/Postfix</code> must the <b>unset</b> as student title while entering a group work
+is not supported.        
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-wrapper">
+<div class="footer">
+<div class="footer-left">
+<span class="footer-lecture">Daniel T. McGuiness, Ph.D</span>
+<span class="footer-webBook"><b>Last Updated:</b> 2026.12.04 at 06:34:44.</span>
+</div>
+</div>
+<div class="author-notes">
+<span class="note">Authors Note </span>
+<span class="text">The website you are viewing is auto-generated using
+lms-WebBook.</span>
+</div>
+</div>
+</article>
+<div class="mode-line">
+<div class="core-line"><div class="core-line-image"><img class="webbook-logo" src="https://github.com/dTmC0945/Wb-LMS-WebBook-Infrastructure/raw/main/logos/webbook-logo.svg"/></div>
+<div class="current-header">
+<span class="header-pretext">Viewing | </span>
+<span class="header-text">Chapter 2: Configuring the Document</span>
+</div>
+<div class="button-group"></div>
+<div class="supp-line"></div>
+</div></div></page></html>

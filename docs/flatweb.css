@@ -19,109 +19,845 @@
   ------------------------------------------------------------------------------
 */
 
+/* GLOBAL VARIABLES --------------------------------------------------------- */
+
 /* Set global settings and colour information */
 :root {
-    --header-color: #eee8d5;
-    --header-color-05: color-mix(var(--header-color), black 5%);
-    --header-color-10: color-mix(var(--header-color), black 10%);
 
-    --link-color: #1481b8;
+    --system-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Ubuntu Sans", Ubuntu, "Adwaita Sans", Cantarell, "Noto Sans", Roboto, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    
+    --body-backgound-color : white;
+    --body-text-color:       black;
+
+    
+    --border-color:        #DCDCDC;
+
+    --sidenote-text-color   : #2C2D2d;
+    --sidenote-bg-color   : white;
+    --sidenote-border-color : #DCDCDC;
+
+    --code-bg-color : #f9f5d7;
+
+    --nav-bg-color : var(--chosen-science);
+    --nav-hr-color : white;
+    --nav-toc-links-padding-top: 0px;
+    --nav-toc-links-padding-bottom: 10px;
+
+    --nav-nav-footer-padding-top: 20px;
+    --nav-nav-footer-padding-bottom: 20px;
+
+
+    --crosslinks-font-color: var(--chosen-science);
+    --crosslinks-wrapper-bg-color: var(--chosen-science);
+
+    --generic-padding : 20px;
+    --footer-bg-color : #DCDCDC;
+    --header-bg-color : #DCDCDC;
+    
+    --dropdown-bg-color: #eee8d5;
+    --dropdown-bg-color-05: color-mix(var(--dropdown-bg-color), black 5%);
+    --dropdown-bg-color-10: color-mix(var(--dropdown-bg-color), black 10%);
+    --modeline-color :  #363737;
+
+    --link-font-color       : #1481b8;
+    --link-inact-top   : #fdf6e3;
+    --link-inact-bot   : #2b2c2c;
+    
+    --block-font-color : #444;
+    --block-upper-font-color: black;
+    --block-border-color : lightgray;
+    --block-border-width : 1px;
+    --block-border-style : solid;
+
+    --description-list-header-font-color : var(--chosen-science);
+
+    --sidenote-max-width : 300px;
+    
+    --figure-bg-color: white;
+    --figure-padding: 15px;
+
+    --dropdown-text-color: black;
+
+    --figcaption-content-font-color: gray;
+    --figcaption-id-font-color: var(--chosen-science);
+
+    --pdf-link-color   : #B9484C;
+    --pdf-link-pos-left : -25px;
+    
+    --core-line-color            : #2C2D2d;
+    --alert-color                : #B9484C;
+    --verb-color                 : #fdf6e3;
+    --verb-text-color            : #586e75;
+    --button-text-color          : white;
+    --code-font-color            : #bf0000;
+    --acronym-font-color         : green;
+    --citation-font-color        : #1481b8;
+    --comment-block-bg-color     : #fdf6e3;
+    --comment-block-border-color : black;
+    --quote-font-color           : #88807B;
+
+    --comment-block-max-width    : 300px;
+    --comment-block-right-distance : 20px;
+
+    --z-index-modeline         : 10000;
+
+    --margin-chapter-header    : 20px 0 20px 0;
+    --margin-section-header    : 70px 0 0 0;
+    --margin-subsection-header : 50px 0 0 0;
+    --margin-paragraph-header  : 0 0 0 0;
+
+    --margin-article--tablet   : 70px;
+    --margin-article--mobile   : 30px;
+    
+    --margin-code-header       : 10px 0px 5px 5px;
+
+    --nav-article-gap-width: 40px;
+
+    --padding-paragraph-header: 0 0 0 0;
+    
+    --block-minor-margin-top: 10px;
+    --block-minor-margin-bottom: 10px;
+
+    --right-margin-from-chapter-gap : 20px;
+
+    --right-margin-width : calc(var(--article-width) +
+             var(--padding-chapter-left) +
+             var(--padding-chapter-right) +
+             var(--nav-article-gap-width) +
+             var(--nav-width) +
+             var(--right-margin-from-chapter-gap));
+
+    --standard-border-color : lightgray;
+    --standard-border-width : 1px;
+    --standard-border-style : solid;
 
     /* Block settings */
-    --info-block: #7BA591;
-    --exer-block: #326199;
-    --theo-block: #42395f;
-    --desc-block: #eb8d50;
-    --docs-block: #F2F0EF;
+    --alert-block     : #fcc055;
+    --alert-body-bg-color      : #fef2dd;
+    --knowledge-block : #4fb1a1;
+    --knowledge-body-bg-color  : #dcefec;
+    --info-block      : #7BA591;
+    --info-body-bg-color       : #e5ede9;
+
+    --table-header-bg-color : var(--chosen-science);
+
+    --chapter-pos-top: 50px;
+    
+    --exer-block      : #326199;
+    --exer-body-bg-color       : #e8eff7;
+    
+    --theo-block      : #42395f;
+    --theo-body-bg-color       : #ebe9f2;
+    
+    --desc-block      : #eb8d50;
+    --desc-body-bg-color       : #fbe8dc;
+    --docs-block      : snow;
+    --code-block      : #586e75;
+    --code-header-bg-color    : #F2F2F2;
+
+    --code-body       : #fae8b6;
+
+    --nav-font-color  : white;
+    --nav-width       : 350px;
 
     /* Colour domain settings */
-    --fundamental-science:   #42395f;
-    --ai-science:            #0063B2;
-    --robotic-science:       #0a2a0a;
-    --computer-science:      #313244;
-    --electro-science:       #1c2e4a;
-    --org-science:           #004983;
+    --fundamental-science : #42395f;
+    --ai-science          : #0063B2;
+    --robotic-science     : #0a2a0a;
+    --computer-science    : #313244;
+    --electro-science     : #1c2e4a;
+    --org-science         : #004983;
 
+    --hljs-theme-padding: 10px;
+
+    --box-shadow-config   : 0px 10px 15px -10px rgba(0, 0, 0, 0.3);
+    --margin-shadow-config : rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+    
     /* Some propeties of buttons */
-    --button-radius:         5px;
+    --button-radius       : 5px;
 
-    --chosen-science: var(--fundamental-science);
+    --defn-block-body-bg-color        : #FAFAFA;
+    --table-row-bg-color    : #F2F2F2;
+    --on-this-page-color : snow;
+    
+    --chosen-science     : var(--fundamental-science);
+
+    --core-line-height   : 40px;
+    --supp-line-height   : 10px;
+    --core-line-pos-top  : 0px;
+    --mode-line-width    : calc(100vw);
+    --mode-line-pos-left : 0px;
+
+        --comment-block-border-color    : #f7d989;
+    
+    --nav-toc-height    : 100vh;
+    --nav-toc-pos-top    : calc(var(--supp-line-height) + var(--core-line-height));
+
+    --article-width     : 700px;
+ 
+    --title-linewidth    : 1.3;
+    --text-lineheight    : 1.7;
+    --tblr-lineheight    : 1.5;
+
+    --tblr-inner-brdr    : 0.5px solid gray;
+    --nav-thin-line      : 0.2px solid black;
+
+    --padding-chapter-top : calc(var(--supp-line-height) + var(--core-line-height));
+    --padding-chapter-left: 15px;
+    --padding-chapter-right: 30px;
+    
+    --padding-code-block: 1em 1em 1em 1em;
+
+    --main-text-font:              15px  sans-serif;
+    --main-stxt-font:              15px  "Roboto", sans-serif;
+    --toc-title-font:       bold   20px  "Roboto", sans-serif;
+    --toc-s-----font:              15px  "Roboto", sans-serif;
+    --toc-ss----font:              12px  "Roboto", sans-serif;
+    --toc-sss---font:              12px  "Roboto", sans-serif;
+    --box--text-font:              14px  "Roboto", sans-serif;
+    --tblr-text-font:       normal 14px  "Roboto", sans-serif;
+    --side-text-font:       normal 12px / 20px  "Roboto", sans-serif;
+    --quot-text-font:       normal 14px  "Roboto", sans-serif;
+    --toc-font-color:       #E0E0E0;
+    --chap-head-font:       normal 16px / 30px  "Roboto", sans-serif;
+    --mode-text-font:       normal 12px  "Roboto", sans-serif;
+    --supp-text-font:       normal 13px  "Roboto", sans-serif;
+    --dropdown-font:        normal 14px / 30px "Roboto", sans-serif;
+    --comm-text-font:       normal 12px / 20px "Roboto", sans-serif;
+    --code-text-font:       normal 13px / 20px "Source Code Pro", Menlo, Consolas, Monaco, monospace;
+    --code-block-text-font:       normal 12px / 20px "Source Code Pro", Menlo, Consolas, Monaco, monospace;
+
+    --table-border-width: 0.5px;
+    --table-border-color    : gray;
+    --table-border-style    : solid;
+    
+
+    --h1---text-font:       bold   48px  "Roboto", sans-serif;
+    --h2---text-font:       bold   48px  "Roboto", sans-serif;
+
+    --h1-s-text-font:       bold   30px  "Roboto", sans-serif;
+    --h3-s-text-font:       bold   24px / 30px  "Roboto", sans-serif;
+    --h4-s-text-font:       bold   20px / 30px  "Roboto", sans-serif;
+
+    --margin-article: 0 0 0 calc(var(--nav-width) + var(--nav-article-gap-width));
+
+    /* Sidebar TOC active highlight & search bar */
+    --toc-active-bg           : rgba(255, 255, 255, 0.16);
+    --toc-active-accent       : #ffd166;
+    --toc-current-page-bg     : rgba(255, 255, 255, 0.06);
+    --toc-current-page-border : rgba(255, 255, 255, 0.35);
+    --toc-hover-bg            : rgba(255, 255, 255, 0.09);
+    --toc-search-bg           : rgba(255, 255, 255, 0.12);
+    --toc-search-border       : rgba(255, 255, 255, 0.28);
+    --toc-search-placeholder  : rgba(255, 255, 255, 0.7);
+    
 }
+
+.dark-mode {
+
+    --chosen-science        : #E0E0E0;
+
+    --nav-font-color        : #D9DDDC;
+    --nav-bg-color          : #424242;
+
+    --toc-active-bg           : rgba(255, 209, 102, 0.16);
+    --toc-active-accent       : #ffd166;
+    --toc-current-page-bg     : rgba(255, 255, 255, 0.06);
+    --toc-current-page-border : rgba(255, 255, 255, 0.32);
+    --toc-hover-bg            : rgba(255, 255, 255, 0.08);
+    --toc-search-bg           : rgba(0, 0, 0, 0.25);
+    --toc-search-border       : rgba(255, 255, 255, 0.22);
+    --toc-search-placeholder  : rgba(217, 221, 220, 0.65);
+    
+    --body-backgound-color  : #282828;
+    --body-text-color       : #D9DDDC;
+
+    --header-bg-color       : #232323;
+    --footer-bg-color       : #1d2021;
+
+    --dropdown-bg-color     : #424242;
+    
+    --toc-font-color        : #E0E0E0;
+
+    --standard-border-color : #424242;
+    --standard-border-width : 1px;
+    --standard-border-style : solid;
+
+    --crosslinks-font-color : black;
+
+    --code-bg-color : #1d2021;
+
+    --crosslinks-wrapper-bg-color: black;
+    
+    --nav-hr-color : white;
+
+    --sidenote-text-color   : var(--body-text-color);
+    --sidenote-bg-color     : #F5EBD8;
+    --sidenote-border-color : #75767B;
+
+    --description-list-header-font-color : #D9DDDC;
+
+    --figure-bg-color              : #E0E0E0;
+    --figcaption-content-font-color: #D9DDDC;
+    --figcaption-id-font-color: #D9DDDC;
+
+    --acronym-font-color    : #4ec9b0;    
+    --code-font-color       : #d3869b;
+    --link-font-color       : #fe8019;
+    --citation-font-color   : #b8bb26;
+    --button-text-color     : #E0E0E0;
+    --quote-font-color      : #919297;
+    --dropdown-text-color   : #E0E0E0;
+
+    --code-header-bg-color  : #55565B;
+
+    --info-body-bg-color    : #393A3F;
+    --desc-body-bg-color    : #393A3F;
+    --exer-body-bg-color    : #393A3F;
+    --theo-body-bg-color    : #393A3F;
+
+    --table-header-bg-color : #424242;
+    --table-row-bg-color    : #393A3F;
+    --table-border-width: 0.5px;
+    --table-border-color    : gray;
+    --table-border-style    : solid;
+    
+    --block-font-color      : #E0E0E0;
+    --block-upper-font-color: #E0E0E0;
+
+    --defn-block-body-bg-color: #393A3F;
+
+    --comment-block-bg-color:   #55565B;
+    --comment-block-font-color: #E0E0E0;
+    --comment-block-border-color    : #75767B;
+    
+    --block-border-color : lightgray;
+    --block-border-width : 0px;
+    --block-border-style : solid;
+
+    --knowledge-body-bg-color: #393A3F;
+    --alert-body-bg-color: #393A3F;
+    
+}
+
+
+/* -------------------------------------------------------------------------- */
 
 html {
-    scroll-behavior: smooth !important;
-    height: 100%;
+    /* Control the overall behavior of the website */
+    overscroll-behavior : none;
+    scroll-behavior     : smooth !important;
+    height              : 100%;
+    scroll-padding-top  : 4rem;
+    overflow-x: clip;
 }
 
-/* Add this options so the top p above body is set to contain no space */
-p{
-    margin-top:    0px;
-    margin-bottom: 0px;
-}
 
-pagefind-modal-trigger {
-    display: flex;
-    padding-bottom: 30px;
-}
+/*
+  CODE STRUCTURE ---------------------------------------------------------------
 
-button.toc {
-    z-index: 1;
-    bottom: 2%;
-    right: 2%;
-    width: 100px;
-    height: 50px;
-    background:    var(--chosen-science);
-    border-radius: var(--button-radius);
-    color: white;
-    position: fixed;
-    border: 1px solid color-mix(var(--chosen-science), black 50%);
-}
-    
+  Make sure all the tags are written in the form of
 
-button.toc:hover {
-    background-color: color-mix(var(--chosen-science), black 30%);
-    color: white;
-    transition: all .8s ease;
-}
+  - Position modifiers,
+  - Colour and font modifiers.
+
+  ------------------------------------------------------------------------------
+*/
+
 
 body {
-    color: black;
-    font:  normal 16px/24px "Source Sans Pro",
-           sans-serif;
+    margin         : 0;
+    padding-bottom : 0px;
+    
+    font           :  var(--main-text-font);
+
+    color          :  var(--body-text-color);
+    background-color: var(--body-backgound-color);
+
+    font-family: var(--system-ui);
 }
 
-/* GLOBAL SETTINGS ---------------------------------------------------------- */
+p {
+    /* Add this options so the top p above body is set to contain no space */
+    margin         : 24px 0;
+    text-align     : left;
+    line-height    : var(--text-lineheight);
+}
 
-/* Control how a code snippet looks in text. (i.e, Use the man command) */
+
+pagefind-modal-trigger {
+    display        : flex;
+    padding-bottom : 30px;
+}
+
+
+pre {    
+        white-space: pre-wrap;       /* Since CSS 2.1 */
+    background : var(--code-bg-color);
+ 
+    code{        
+        font           : var(--code-block-text-font);                
+        overflow-x     :  auto;      
+        margin-right: 10px;
+       
+    }
+
+    .hljs
+    {
+        overflow-x: auto;
+    }
+
+    .hljs-copy-container {
+        padding: 5px !important;
+    }
+}
+
+
+/* TOC ELEMENTS ============================================================= */
+
+.chapterToc,
+.appendixToc,
+.sectionToc,
+.subsectionToc {
+    display     : flow-root;
+    line-height : var(--text-lineheight) !important;
+
+    .title {
+        white-space : initial;             
+        max-width   : 70% !important;
+        float       : left;
+    }
+    
+    .number {
+        float : right;
+    }
+}
+
+.addchapToc,
+.chapterToc,
+.appendixToc {
+    margin-top     : 40px;
+    font           : var(--toc-font-color);
+    font-weight    : bold;
+    padding-bottom : 5px;
+}
+
+.sectionToc {
+    margin-bottom : 10px;
+    margin-top     : 10px;
+
+    font           : var(--toc-s-----font);
+    
+    .title {
+        padding-right : 5px;                      
+    }
+}
+
+.subsectionToc {
+    padding-top    : 0px;
+    padding-left   : 20px;        
+    padding-bottom : 0px;
+    padding-right  : 0px;;
+    
+    font           : var(--toc-ss----font);
+    
+    .title {
+        padding-right: 10px;         
+    }       
+}
+
+
+.toc {
+    columns        : 1;
+    position       : relative;
+    margin-left    : 10px;
+    margin-right   : 10px;
+    white-space    : pre;
+    text-wrap-mode : nowrap;
+    text-wrap      : stable;
+    padding-bottom : 10px;
+
+
+    hr {
+        border     : none;
+        background : white;
+        height     : 1px;
+    }
+
+    .toc-links {
+        font            : var(--toc-font-color);
+        color           :  var(--body-text-color) !important;
+        overflow        : auto;
+        white-space     : pre;
+        display         : flex;
+        justify-content : space-between;
+        padding-top     : 0px;
+        padding-bottom  : 20px;        
+    }    
+}
+
+.code-toc,
+.main-toc,
+.project-toc{
+
+    .chapterToc{
+        
+        a,
+        .number{
+            color: unset;
+            color: var(--chosen-science) !important;
+        }
+    }
+    
+    .sectionToc{
+        font-weight: bold;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+/* .chapter-toc:: TOC on chapter pages */
+.chapter-toc {
+    margin-top    : 40px;
+    padding-left  : 10px;
+    padding-right : 10px;
+    margin-left   : 0px;
+    margin-right  : 0px;
+   
+    .sectionToc{
+        color: var(--chosen-science) !important;
+        
+        a{
+            color: var(--chosen-science) !important;
+        }
+    }
+    
+}
+
+.toc{    
+    width       : 270px;
+    padding     : 0px;
+    white-space : pre;
+    margin      : 30px 30px;
+
+    .toc-links,
+    .title,
+    .number{
+         color: white;
+        
+        a{
+            color: white;
+            transition: color 0.2s ease, border-color 0.4s ease;
+        }
+
+        
+    }
+    
+}
+
+
+.inner {   
+    .toc {
+        width: 100%;
+
+        margin: unset;
+
+        .button-logo {
+
+            display: flex;
+            justify-content: space-between;
+            font-size: large;
+            
+         
+        }
+    }
+
+    .toc:not(:first-child) {
+        padding-top: 0px;
+    }
+
+}
+
+.bib-author {
+    font-style:  italic;
+}
+
+
+.footnote-block,
+.cite-block,
+.acronym-block {
+    
+    margin-top    : 20px;
+    margin-bottom : 20px;
+    font-size     : small;
+
+    .acr-list {
+        display : block;
+
+        .acr-bottom {       
+
+            .acr-short {
+
+                text-decoration         : underline;
+                text-underline-position : under;
+                font-weight             : bold;
+            }
+
+            .acr-long {
+                
+                padding-left            : 10px;
+                
+            }
+            
+
+        }
+    }
+
+    .cite-detail {
+        display: contents;
+    }
+}
+
+
+
+.body-button {
+    /*
+       DESCRIPTION: Define how the buttons work within a body to change their
+       visibility such as showing/hiding their content.
+   */
+    
+     margin        : auto;
+     padding       : 4px;
+     border-radius : 0px;
+     border-style  : none;
+     border        : 1px solid lightgray;
+     float         : right;
+}
+
+.current-header {
+    /*
+       DESCRIPTION: Define the way the header of the page loogs
+       (i.e., Viewing | ...) 
+   */
+    
+    float         : left;
+    height        : 40px;
+    align-content : center;
+    padding-left  : 20px;
+    font          : var(--supp-text-font);
+    
+    .header-pretext {
+        /*
+       DESCRIPTION: Describe the `Viewing |' part.
+       */
+        
+        font-weight : bolder;
+        color       : white;
+    }
+
+    .header-text {
+        /*
+       DESCRIPTION: Describe the chapter/section name part og the header
+       */
+
+        color: white;
+    }
+}
+
+.eqref-block
+{
+    position: fixed;
+    top                   : calc(var(--core-line-height) + var(--supp-line-height) + var(--generic-padding));
+    right                 : var(--generic-padding);
+    background: var( --comment-block-bg-color);
+    
+    box-shadow: var(--margin-shadow-config);
+    padding: 20px;
+
+    
+    border-color    : var(--standard-border-color);
+    border-width    : var(--standard-border-width);
+    border-style    : var(--standard-border-style);
+
+    figure
+    {
+        width: 300px;
+    }
+}
+    
+
+pre
+{
+    .verbatim {
+        /* Control the way output code is displayed. */
+        color:      var(--code-block);
+        background: var(--defn-block-body-bg-color);
+
+        margin-top: 1em;
+        display:    block;
+        overflow-x: auto;
+        padding:    1em;
+    }
+}
+
+.code-block {
+    /* Control how `.corg' blocks behacve */
+
+    a {
+        position: unset;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        left: -50px;
+        float: right;
+        margin: 10px;
+
+        
+    }
+}
+
+pre
+{
+    .fancyvrb {
+        /* Control the way output code is displayed. */
+
+        padding-top: 1em;
+        background: #fae8b6;
+        border: unset;
+        margin-top: 1em;
+        display: block;
+        overflow-x: auto;
+        padding-top: 1em;
+        margin-bottom: 0;
+    }
+}
+
+/* MODELINE CONFIGURATION =================================================== */
+
+.mode-line {
+
+    .core-line {
+
+        position   : fixed;
+        z-index : var(--z-index-modeline);
+        
+        width      : var(--mode-line-width);
+        height     : var(--core-line-height);
+        top        : var(--supp-line-height);
+        left       : var(--mode-line-pos-left);
+        
+        background : var(--modeline-color);
+        
+        .core-line-image {
+            
+            float        : left;
+            padding-left : 20px;
+            height       : var(--core-line-height);
+
+            img {
+                  height: var(--core-line-height);
+            }
+        }
+    }
+
+    .supp-line {
+
+        position    : fixed;
+         z-index : var(--z-index-modeline);
+
+        width       : var(--mode-line-width);                       
+        height      : var(--supp-line-height);
+
+        top         : var(--core-line-pos-top);
+        left       : var(--mode-line-pos-left);
+
+        background  : gray;
+        font        : var(--mode-text-font);
+    }
+}
+
+
+.search-box { 
+    box-shadow: var(--box-shadow-config);
+    position: fixed;
+    padding: 10px;
+    top: 10%;
+    left: 10%;
+    right: 10%;
+    bottom: 10%;
+    background: var(--chosen-science);
+    border-left: 0px solid black;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    z-index: 100;
+    line-height: var(--text-lineheight);
+}
+
+
+
+
+#hidden {
+    display: none;
+}
+
+
+/* Here we control how the pagefind is displayed by modifying defaults */
+.pf-trigger-btn {
+
+    border-radius: 0px;
+    border:        1px solid var(--chosen-science);
+
+}
+
+.button-group {
+
+    float: right;
+}
+
+
+/* Global Font Settings  ---------------------------------------------------- */
+
+.copiable-link {
+    /*
+       DESCRIPTION: Control how the alignment of the blocks look
+   */
+    
+    position      : absolute;
+    padding-left  : 5px;
+    padding-right : 5px;
+    left          : -25px;
+    background    : #ffa602;
+    color         : white !important;
+    font          : caption;
+    margin-top    : 6px;
+}
+
 .verb {
-    color:            color-mix(var(--header-color), black 80%);
-    background-color: color-mix(var(--header-color), white 50%);
+    /*
+       DESCRIPTION: Control how a code snippet looks in text. (i.e, Use the man
+       command)
+   */
     
-    border:           0.2px solid color-mix(var(--header-color), black 20%);
-    border-radius:    3px;
-    
-    font:             normal 13px/20px "Source Code Pro",
-                      Menlo, Consolas, Monaco, monospace;
-
-    padding-top:      1px;
-    padding-left:     3px;
-    padding-bottom:   1px;
-    padding-right:    3px;
+    color            : var(--code-font-color);
+    font             : var(--code-text-font);
 }
 
-/* Define the keyboard notation on the webpage */
 kbd {
-    background-color: #eee;
-    border: 1px solid #b4b4b4;
-    border-radius: 3px;
-    color: #333;
-    display: inline-block;
-    font-size: 0.85em;
-    font-weight: 700;
-    line-height: 1;
-    padding: 2px 4px;
-    white-space: nowrap;
-    top: -1px;
+     /*
+       DESCRIPTION: Define the keyboard notation on the webpage
+   */
+        
+    color            : #333;
+    background-color : #eee;
+    border           : 1px solid #b4b4b4;
+    border-radius    : 3px;
+    
+    display          : inline-block;
+    font-size        : 0.85em;
+    font-weight      : normal;
+    line-height      : 1;
+    padding          : 2px 4px;
+    white-space      : nowrap;
+    top              : -1px;
     
     &:hover {
         box-shadow:
@@ -131,57 +867,81 @@ kbd {
     }
 }
 
+/* Make sure figure takes as much space as possible */
 
+figure {
+    
+    margin:       auto;
+    padding: var(--figure-padding);
+
+    img {
+        background-color: var(--figure-bg-color);
+    }
+}
 
 /* Make sure the captions of `figure' and `table' are field
    in the right-hand side */
+
+
 figcaption.caption {
 
-    /* position: absolute; */
-    /* width: 250px; */
-    /* right: -280px; */
-    
-    text-align: left;
-    text-indent: 0px;
-    color: color-mix(var(--header-color), black 50%);
-    font: normal 14px/16px "Source Sans Pro",
-          sans-serif;
-    line-height: 1.5;
+    padding     : 20px 20px 10px 20px;
+    text-align  : left;
+    text-indent : 0px;
+    font        : var(--box--text-font);
+    line-height : var(--text-lineheight);
+
+    .id {
+        color : var(--figcaption-id-font-color);
+    }
+
+    .content{
+        color   : var(--figcaption-content-font-color);
+    }
     
 }
 
 .author-notes {
-    padding-top: 20px;
-    text-align: left;
-    padding-bottom: 30px;
-     font: italic 14px/20px "Source Sans Pro", sans-serif;
-     .note {
-         font-weight: bold;
+    /* Control how the author's notes at the end of the page is presented */
+    
+    padding-top     : 20px;
+    text-align      : left;
+    padding-bottom  : 30px;
+    font            : italic var(--box--text-font);
+    
+    .note {
+        font-weight : bold;
     }
-   
+
+    .text {
+        line-height : var(--text-lineheight);
+    }   
 }
 
 /* Control how lists behave. Original settings were too `clumped' which now
    looks much better */
-ul {
+ul,
+li {
 
+    list-style-type: "■ ";
+    line-height: 2;
+    
     p {
-        padding: 5px;
+        padding: 0px;
     }
 }
 
 /* Define the marker for the itemized list */
 ::marker {
-    color: #821131;
-    font-size: 1.2em;
+    color: var(--chosen-science);
+    font-size: 1em;
+    font-weight: bold;
 }
 
-ul {
-    list-style-type: "■ ";
-}
 
 
 /* Change the behaviour of `description' lists */
+.org-dl,
 .description {
     display: block;
 
@@ -196,42 +956,63 @@ ul {
     }
 }
 
-/* Define the colour of the Insignia */
+.toggle-button {
+    float: left;
+    height: 30px;
+    margin-top:5px;
+    align-content: center;
+    background : var(--modeline-color);
+    border: none;
+    margin-right:10px;
 
-#insignia {
-    
-    #path1 {fill: #326199;}
-    #path2 {fill: #4fb1a1;}
-    #path3 {fill: #fcc055;}
-    #path4 {fill: #df6e5b;}
-    #path5 {fill: #eb8d50;}
 
+    i {
+        color: white;
+    }
 }
 
+.toggle-button:hover {
+    border-bottom: solid 1px #dee9ed;
+}
 
 /* Time to define all the side images should look like */
 .sidenote {
-    position:   absolute;
-    text-align: left;
-    right:      -270px;
-    width:      220px;
-    border-top: solid 1px var(--header-color);
-    font:       normal 12px/20px "Source Sans Pro",
-                sans-serif;
+    z-index:  2;
+    position    : absolute;
+    text-align  : left;
+    right       : -270px;
+    width       : 220px;
+    background  : var(--comment-block-bg-color);
+    color       : var(--body-text-color);
+    font        : var(--side-text-font);
+    line-height : var(--text-lineheight);
+    padding     : 10px;
+    box-shadow: var(--margin-shadow-config);
+    border: 1px solid var(--comment-block-border-color);
     
     figcaption {
-
+        font        : var(--side-text-font);
+        line-height : var(--text-lineheight);
         position: initial;
+        padding: 0;
         .id {
-            color: color-mix(var(--header-color), black 50%);
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
+            color : var(--figcaption-id-font-color);
         }
 
-        .content {
-            color: color-mix(var(--header-color), black 50%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
+        .content{
+            color : var(--sidenote-text-color);
         }
     }
+
+    .ellipsis {
+        text-decoration: none;
+        font-size: x-small;
+        vertical-align: super;
+        font-weight: bold;
+        color: black;
+    }
+
+ 
 }
 
 /* All images should have a gentle curve around the image for easy visibility
@@ -241,171 +1022,606 @@ img {
     border-radius: .25rem;
 }
 
+mjx-container {
+    overflow-x: auto;
+  overflow-y: clip;
+}
+
+table {
+    overflow-x: auto;
+    margin-bottom: 15px;
+}
+
 /* Define how equations `equation' and `equation*' looks */
+table.equation-star,
 table.equation {
-    display:    block;
-    overflow-x: auto;
-}
+    width: auto;
+    margin: auto;
 
-table.equation-star {
-    display:    table;
-    overflow-x: auto;
-}
+    tbody {
+        overflow-x: auto;
+    }
 
+    td {
+        width: 100%;
+    }
+
+    td:last-child {
+        text-align: right;
+        font-size: larger;
+        font-family: 'Latin Modern Roman';
+    }
+}
 
 /*
-  Here we defined all the necessary configurations for drawing tables. Make sure
-  in the SRC to keep all tables as `tabularray' is just a pain to work with
+   Here we have to reverse the `display: grid' as equation* does not have a
+   number
 */
-.tabular {
+table.equation
+{
+    display: grid;
+}
+
+.equation-star{
+    display : block;
+}
+
+ .chapter-contents {
+
+     color: white !important;
+    position              : fixed;
+    display               : none;
+
+    text-align            : left;
+    z-index               : 10;
+    top                   : calc(var(--core-line-height) + var(--supp-line-height) + var(--generic-padding));
+    right                 : var(--generic-padding);
+    width                 : var(--nav-width);
+    overflow-y            : scroll;
+    line-height           : 1.25;
+    max-height            : calc(100vh - var(--core-line-height) - var(--supp-line-height) - 2* var(--generic-padding));
+    overscroll-behavior-y : none;
+    box-sizing            : content-box; /* So the width will be 100% + 17px */
+    font                  : var(--box--text-font);
+
+    background-color      : var(--nav-bg-color);
+
+    border-color          : var(--standard-border-color);
+    border-width          : var(--standard-border-width);
+    border-style          : var(--standard-border-style);
+    
+    box-shadow            : var( --margin-shadow-config);
+    
+    scrollbar-width       : none;
+
+    .toc{
+        padding: 30px 30px 0 30px;
+        width: unset;
+    }
+
+    .toc:last-child {
+        padding: 30px;
+    } 
+
+    code {
+        color: white !important;
+    }
+    
+
+    .sectionToc {
+        margin-bottom: 0px;
+
+        .title {
+            font-weight: bold;
+        }   
+    }
+   
+  
+
+     .subsubsectionToc
+    {
+        padding-top    : 0px;
+        padding-left   : 40px;
+        padding-right  : 0px;;
+        padding-bottom : 0px;
+        
+        font           : var(--toc-ss----font);
+        
+        line-height    : var(--text-lineheight) !important;
+        display        : flow-root;
+
+        .number {
+            float: right;
+            color: black;
+        } 
+        
+        .title {
+            white-space: normal;
+            float: inherit;
+            padding-right: 10px;
+            a{
+                color: black;
+            }
+        }
+
+        
+        
+    }
+
+   
+
+    hr {     
+        height: 0.5px;
+        border: none;
+        background-color: gray;
+    }
+
+    
+    
+    .header {
+        
+        font: bold 20px/16px "Source Sans Pro", sans-serif;
+        text-wrap: auto;
+    }
+
+    p {
+        padding: 2px 10px 2px 20px;
+        font: var(--side-text-font);
+        line-height: 15px;
+        color: white;
+        line-height: 10px;
+        display: flow-root;
+        margin: 0px 0  !important;
+        word-wrap: break-word;
+        word-break: break-word;
+
+    }
+
+    .toc-contents {
+
+        padding-top: 40px;
+    }
+
+}
+
+/* Table Settings ----------------------------------------------------------- */
+
+.tabular{
+
+    overflow-x: auto;
     
     table {
-
-        width: 100%;
+        width:           100%;
         border-collapse: collapse;
-        border: 2px solid #DCDCDC;
+        border: 1px solid black;
     }
     
     th, td {       
-        padding: 8px;
-        border: 1px solid #DCDCDC;
+        padding:       8px;
+        border-left:   var(--tblr-inner-brdr);
+        border-right:  var(--tblr-inner-brdr);
+    }
+
+    tr {
+        border-bottom: var(--tblr-inner-brdr);
+    }
+
+    /*
+      We unset this one as it is adding a line to the bottom row which is already
+      set as black
+   */
+    tr:last-child {
+        border-bottom: unset; 
     }
 
     tr:nth-child(odd) {
-        background-color: color-mix(var(--header-color), white 50% );
+        /* Add alternating row color to make it more visible */
+        background-color: var(--table-row-bg-color);
     }
-
+    
     /* Define the header of the table */
     tr:first-child {
-        background:
-            linear-gradient(
-                to bottom,
-                var(--header-color) 0%,
-                var(--header-color-05) 90%,
-                var(--header-color-10) 100%
-            );
+        background  : var(--chosen-science);
+        color       : white;
+        font-weight : bold;
+        border      : none;
+    }
+
+    th {
+        border:     none;
+    }
+
+    
+    tr:not(:first-child):hover {
+        /* Finally add some hover effect to the rows */
+        transition:       all .8s ease;
+        background-color: var(--body-backgound-color);
+    }
+
+}
+
+.org-tbl{
+    /*
+      Here we we edit the `tabulararry' style tables, and here we need to use
+      some code we've used for tabular class. Some adjustments were needed to
+      be made for the adjustement of the table but it seems to be working at
+      the moment.
+   */
+    width:           100%;
+    border-collapse: collapse;
+
+    thead,
+    tbody {
+
+        border-style: var(--table-border-style);
+        border-width: var(--table-border-width);
+        border-color: var(--table-border-color);
+
+        
+ 
+    }
+    
+    th, td {
+        font:          var(--tblr-text-font);
+        line-height:   var(--tblr-lineheight);
+        padding:       8px;
+        border-left:   0.5px solid gray;
+        border-right:  0.5px solid gray;
+    }
+
+    tr {
+        border-bottom: 0.5px solid gray; 
+    }
+
+
+    th {
+        border:     none;
+    }
+
+    thead {
+        
+    tr:first-child {
+        background: var(--table-header-bg-color) !important;
+        
+        td {
+            background-color: var(--table-header-bg-color) !important;
+        }
+
+        td:nth-child(1) {  
+            background-color: none;
+        }
+        
+        color:       white;
+        font-weight: bold;
+        border:      none;
+    }
+    }
+    
+    tbody {
+        
+        tr:hover {
+            /* Finally add some hover effect to the rows */
+            transition:       all .8s ease;
+            background-color: background-color: var(--body-backgound-color);
+        }
+
+        tr:nth-child(odd) {
+            /* Add alternating row color to make it more visible */
+            background-color: var(--table-row-bg-color);
+        }
+
+    }
+    
+    td:first-child {
+        text-align: right !important;
+    }
+
+    td:last-child {
+        text-align: left !important;
     }
 }
 
 
-/* NAVIGATION SETTINGS ------------------------------------------------------ */
+#TOPIC-NAMES{
 
-nav {
-    background: 
-    linear-gradient(
-                to right,
-                color-mix(var(--chosen-science), white 5%) 0%,
-                color-mix(var(--chosen-science), white 2%) 50%,
-                color-mix(var(--chosen-science), black 5%)  100%
-            );
-    color: white;
+    tbody{
 
-    hr {
-        color: color-mix(white, var(--chosen-science) 60%);
+        tr {
+            
+            td:last-child {
+                word-spacing: 1000px;
+                word-break: break-word;
+            }
+        }
+        
+    }
+    
+}
+
+.tblr
+{
+    /*
+      Here we we edit the `tabulararry' style tables, and here we need to use
+      some code we've used for tabular class. Some adjustments were needed to
+      be made for the adjustement of the table but it seems to be working at
+      the moment.
+   */
+    width:           100%;
+    border-collapse: collapse;
+
+    tbody {
+
+        border-style: var(--table-border-style);
+        border-width: var(--table-border-width);
+        border-color: var(--table-border-color);
+        
+        tr
+        {
+            font-weight: bold;
+        }
+    }
+    
+    th, td {
+        font:          var(--tblr-text-font);
+        line-height:   var(--tblr-lineheight);
+        padding:       8px;
+        border-left:   0.5px solid gray;
+        border-right:  0.5px solid gray;
     }
 
+    tr {
+        border-bottom: 0.5px solid gray; 
+    }
+
+    tr:first-child {
+        background: var(--table-header-bg-color) !important;
+        
+        td {
+            background-color: var(--table-header-bg-color) !important;
+        }
+
+        td:nth-child(1) {  
+            background-color: none;
+        }
+        
+        color:       white;
+        font-weight: bold;
+        border:      none;
+    }
+
+    th {
+        border:     none;
+    }
+
+    tr:nth-child(odd) {
+        /* Add alternating row color to make it more visible */
+        background-color: var(--table-row-bg-color);
+    }
+    
+    tr:not(:first-child):hover {
+        /* Finally add some hover effect to the rows */
+        transition:       all .8s ease;
+        background-color: background-color: var(--body-backgound-color);
+    }
+
+    td:first-child {
+        text-align: right !important;
+    }
+
+    td:last-child {
+        text-align: left !important;
+    }
+}
+
+.tablenotes {
+    color: gray;
+    p {
+        margin: 10px;
+        font: var(--box--text-font);
+
+        .textsuperscript {
+            color: black;
+        }
+    }
+}
+
+/* Navigation Settings ------------------------------------------------------ */
+
+
+nav.wide {
+    position        : fixed;
+    z-index         : 150; 
+
+    top             : var(--nav-toc-pos-top);
+
+    width           : var(--nav-width);
+   
+    height          : calc(var(--nav-toc-height) - var(--supp-line-height) - var(--core-line-height));
+    max-height      : calc(var(--nav-toc-height)) !important; 
+    
+    background      : var(--nav-bg-color);
+    font            : var(--toc-font-color);
+    line-height     : var(--text-lineheight);
+    color           : var(--nav-font-color) !important;
+    border-right    : 1px solid var(--standard-border-color);
+    
+    overflow-x      : hidden;
+    overflow-y      : scroll;
+    
+    white-space     : pre;
+    scrollbar-width : thin;
+       
+    scrollbar-color : var(--chosen-science);
+
+    
+    .header-lecture-name,
+    .header-lecture-grade {
+        font      : var(--toc-title-font);
+        text-wrap : auto;
+    }    
+        
+    hr {
+        color     : var(--nav-hr-color);
+    }    
 
     .toc-links {
-        font: 300 15px/24px "Source Sans Pro", sans-serif;
-        color: black;
-        overflow: auto;
-        white-space: pre;
-        display: flex;
-        justify-content: space-between;
-        padding-top: 0px;
-        padding-bottom: 20px;
+        display         : flex;
+        justify-content : space-between;
+        
+        padding-top     : var(--nav-toc-links-padding-top);
+        padding-bottom  : var(--nav-toc-links-padding-bottom);
+    }
 
-        a {
-            color: color-mix(var(--chosen-science), white 50%)
+    .nav-footer,
+    .nav-comments {
+        font          : var(--comm-text-font);
+        color         : var(--nav-font-color);
+    }
+    
+    .nav-footer {        
+        margin-bottom : var(--nav-nav-footer-padding-top);
+        margin-top    : var(--nav-nav-footer-padding-top);
+    }
+
+    .nav-comments {       
+        white-space   : normal;
+        font-style    : italic;
+    }
+
+    
+}
+
+/* Navigation Settings ------------------------------------------------------ */
+
+.crosslinks-wrapper {
+
+    color: var(--crosslinks-font-color) !important;
+
+    width: calc(100vw);
+    background-color: color-mix(var(--crosslinks-wrapper-bg-color), white 85%);
+    position: relative;
+    left: calc(var(--nav-width) * -1 + var(--nav-article-gap-width) * -1 + var(--padding-chapter-left) * -1 );
+    padding: 20px 0 20px 0;
+    
+    border-bottom-color    : var(--standard-border-color);
+    border-bottom-width    : var(--standard-border-width);
+    border-bottom-style    : var(--standard-border-style);
+
+    .color-partial,
+    .color-half,
+    .color-full {
+        position : absolute;
+        right    : 0px;
+        top      : 0px;
+        height   : 100%               
+    }
+
+    .color-full {
+        width: calc(10vw);
+        background: var(--crosslinks-wrapper-bg-color);
+    }
+
+    .color-half {
+        width: calc(15vw);
+        background: color-mix(var(--crosslinks-wrapper-bg-color), white 50%);
+    }
+
+    .color-partial {
+        width: calc(20vw);
+        background: color-mix(var(--crosslinks-wrapper-bg-color), white 75%);
+    }
+
+    .crosslinks-top {
+
+      max-width: var(--article-width);
+            transform: translateX(calc(var(--nav-width) + var(--nav-article-gap-width) +  var(--padding-chapter-left)));
+    
+    display   : grid;
+
+     .nav-link {
+            padding-left: 10px;
+     }
+
+     .nav-button {
+         color      : var(--chosen-science);
+         padding    : 10px;
+         margin-top : 10px;       
+
+         i,
+         a {
+             color: var(--crosslinks-font-color);
+         }
+     }
+
+     i {
+         font-size : large;
+     }
+
+    .nav-button:nth-last-child(1),
+    .nav-button:nth-last-child(2) {
+        padding-top: 10px !important;
+        position : absolute;
+        padding  : unset;
+        left     : var(--pdf-link-pos-left);
+
+        .nav-full {
+            display: none;
         }
     }
 
-    .nav-footer {
-
-        font: 12px/18px "Source Sans Pro", sans-serif;
-        color: color-mix(white, var(--chosen-science) 30%);
-        margin-bottom: 20px;
-        margin-top: 20px;
-    }
-
-    .nav-comments {
-
-        font: 12px/18px "Source Sans Pro", sans-serif;
-        color: color-mix(white, var(--chosen-science) 30%);
-        white-space: normal;
-        font-style: italic;
-    }
-
-}
-
-.crosslinks-top {
-    font: 300 15px/24px "Source Sans Pro",
-          sans-serif;
-    color: black;
-    overflow: auto;
-    white-space: pre;
-    display: flex;
-    justify-content: space-between;
-    padding-top: 0px;
-    padding-bottom: 10px;
-    background: white;
-    border-bottom: solid 1px #DCDCDC;
-
-    .nav-inactive {
-        color: color-mix(var(--header-color), black 5%);
+    .nav-button:nth-last-child(1) {
+        top      : 50px;
     }
 }
+    
+}
+
+
+
 
 .crosslinks-bottom {
-    font: 300 15px/24px "Source Sans Pro",
-          sans-serif;
-    color: black;
-    overflow:        auto;
-    white-space:     pre;
-    display:         flex;
-    justify-content: space-between;
-    padding-top:     30px;
-    padding-bottom:  10px;
-    border-top: solid 1px #DCDCDC;
+    display :none
+}
 
-    .nav-inactive {
-        color: color-mix(var(--header-color), black 5%);
+.footer-wrapper {
+
+    width               : calc(100vw);
+    background-color    : var(--footer-bg-color);
+    position            : relative;
+    left                : calc(var(--nav-width) * -1 + var(--nav-article-gap-width) * -1 + var(--padding-chapter-left) * -1 );
+    max-height          : 100vh;
+
+    border-top-color    : var(--standard-border-color);
+    border-top-width    : var(--standard-border-width);
+    border-top-style    : var(--standard-border-style);
+
+    .author-notes, 
+    .footer {
+        max-width       : var(--article-width);
+        transform       : translateX(calc(var(--nav-width) + var(--nav-article-gap-width) +  var(--padding-chapter-left)));
+        
+        padding-top     : 20px;
+        padding-bottom  : 20px;
+        font            : 12px/24px "Source Sans Pro", sans-serif;
+
+        .footer-left{
+            white-space : pre;
+        }
+        
     }
 }
 
-.footer {
 
-        border-top: 1px solid #DCDCDC;
-        padding-top: 20px;
-        padding-bottom: 20px;
-        width: 800 px;
-        line-height: 2;
-        font: 12px/18px "Source Sans Pro", sans-serif;
-        .footer-left {
-            white-space: pre;
-        }
-}
-
-   
 .header {
     
-    /* position: fixed; */
     width: 100%;
     padding-top: 30px;
     padding-bottom: 30px;
-    /* border-bottom: 1px solid black; */
-    /* background: */
-    /*     linear-gradient( */
-    /*         to bottom, */
-    /*         var(--header-color) 0%, */
-    /*         var(--header-color-05) 60%, */
-    /*         var(--header-color-10) 100% */
-    /*     ); */
     z-index: 100;
     /* box-shadow: 10px 0 10px -2px #888; */
 
     .header-left {
-        white-space: pre;
+        text-wrap: auto;
         float: left;
         margin: 18px 36px;
 
@@ -420,6 +1636,7 @@ nav {
     }
 
     .header-right {
+        white-space-collapse: collapse;
         white-space: pre-line;
         float: left;
         margin: 18px 36px;
@@ -427,9 +1644,10 @@ nav {
         .header-chapter {
             color: color-mix(var(--chosen-science), white 50%);
             font-style: unset;
+            display : inline-block;
         }
 
-         .header-version {
+        .header-version {
             color: color-mix(var(--chosen-science), white 50%);
             font-style: unset;
         }
@@ -439,18 +1657,29 @@ nav {
     
 }
 
-.title {
-    max-width: 70%;
-    float: left;
-}
+/* .title { */
+/*     max-width: 70%; */
+/*     float: left; */
+/* } */
 
 /* BLOCK SETTINGS ----------------------------------------------------------- */
+
+.example-code {
+    background: var(--verb-color);
+    font: var(--code-text-font);
+    padding: 10px;
+    overflow-x     :  auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    border: 1px solid lightgray;
+}
 
 .doc-block {
     /* Control how the documentation is presented on the webpage */
     
-    padding: 15px;
-    background: var(--docs-block);
+    padding    : 15px;
+    background : var(--docs-block);
 
     /* Formatting of the command line */
     .command-header {
@@ -484,404 +1713,393 @@ nav {
     code {
         background: var(--docs-block);
         border: 0px;
-        font: normal 13px/20px "Source Code Pro",
-              Menlo, Consolas, Monaco, monospace;
+        font: var(--code-text-font);
     }
 
     /* Finally control the paragraph space as to not
        take too much space */
     p {
-        font: normal 13px/20px "Source Sans Pro", sans-serif;
-        margin-top: 10px;
+        font:          normal 13px/20px "Source Sans Pro", sans-serif;
+        margin-top:    10px;
         margin-bottom: 10px;
+        line-height:   var(--text-lineheight);
     }    
 }
 
-.knowledge {
-    background: #d3ebe7;
-    padding: 0.1px;
-    padding-right: 0.1px;
-    padding-left: 0.1px;
-    margin: 20px -12px 20px;
-    /* font: */
-    /*     normal 16px/24px "Source Sans Pro", */
-    /*     sans-serif; */
-    color: #444;
-    padding-right: 1ex;
-    padding-left: 2ex;
-    border-left: 6px solid #4fb1a1 !important;
-    border-top: 1px solid #4fb1a1 !important;
-    border-right: 1px solid #4fb1a1 !important;
-    border-bottom: 1px solid #4fb1a1 !important;
+.block-minor {
+    margin-top    : var(--block-minor-margin-top);
+    margin-bottom : var(--block-minor-margin-top);
 
-    p {
-        margin: 8px 0;
-        font: normal 14px/20px "Source Sans Pro", sans-serif;
-        line-height: 1.8;
-    }
-}
+    font          : var(--box--text-font);
+    color         : var(--block-font-color);
 
-.warning {
-    background: #feefd4;
-    padding: 0.1px;
-    padding-right: 0.1px;
-    padding-left: 0.1px;
-    margin: 20px -12px 20px;
-    font:         normal 16px/24px "Source Sans Pro",
-                  sans-serif;
-    color: #444;
-    padding-right: 1ex;
-    padding-left: 2ex;
-    border-left:  6px solid #fcc055 !important;
-    border-top: 1px solid #fcc055 !important;
-    border-right: 1px solid #fcc055 !important;
-    border-bottom: 1px solid #fcc055 !important;
-
-    p {
-        margin: 8px 0;
-        font: normal 14px/20px
-              "Source Sans Pro",
-              sans-serif;
-        
-        line-height: 1.8;
-    }
-}
-
-
-.exer-block {
-    padding:       20px;
-    margin:        20px -12px 0px;
-    font:          normal 16px/24px "Source Sans Pro", sans-serif;
-    background:    color-mix(var(--exer-block), white 90%);
-    border-left:   6px solid  var(--exer-block) !important;
-    border-top:    1px solid  var(--exer-block) !important;
-    border-right:  1px solid  var(--exer-block) !important;
-    border-bottom: 1px solid  var(--exer-block) !important;
-    font:
-        normal 15px/20px "Source Sans Pro",
-        sans-serif;
-
-    .exer-upper {
-        padding-right: 30px;
-        padding-bottom: 5px;
-        margin-left: 10px;
-        border-bottom: 0.5px solid color-mix(var(--exer-block), white 70%);
-    }
-
-    hr {
-        border: 1px dashed var(--exer-block);
-    }
+    border-style  : solid;
+    border-width  : 1px;
+    border-radius : var(--button-radius);
 
     .body {
-        padding-left: 10px;
-        padding-right: 10px;
-        display: none;
-        transition: all 0.5s ease;
-        will-change: transform;
+        padding-top   : 5px;
+        padding-left  : 15px;
+        padding-right : 15px;
+        margin        : 0px !important;
+
+        p {
+            margin    : 8px 0;           
+        }
     }
 
-    p {
-        margin: 8px 0;
-        font: normal 14px/20px
-              "Source Sans Pro",
-              sans-serif;
+    .alert {
+        font-weight   : bold;
+    }
+}
+
+.knowledge {
+    border-color      : var(--knowledge-block);
+    background        : var(--knowledge-body-bg-color);
+}
+
+.warning {   
+    border-color      : var(--alert-block);
+    background        : var(--alert-body-bg-color);
+}
+
+/* MAJOR BLOCK CONFIGURATION ------------------------------------------------ */
+
+.block-major {
+
+    color: var(--block-font-color);
+
+    hr
+    {
+        border-width  : 1px;
+        border-style  : dashed;
+    }
+    
+    .upper {
+
+        width          : 100%;
+        color          : var(--block-upper-font-color) !important;
+        line-height    : var(--text-lineheight);
         
-        line-height: 1.8;
+        .title,
+        .header
+        {           
+            font-weight: initial;
+        }
+
+        
+    }
+    
+    .body {
+        padding-top    : 5px;
+        padding-left   : 15px;
+        padding-bottom : 10px;
+        padding-right  : 15px;
+        margin         : 0px !important;
     }
 
-    button {
-        background: color-mix(var(--exer-block), white 80%);
-        color: var(--exer-block);
-        float: right;
-        padding-left: 5px;
-        padding-right: 5px;
-        padding-bottom: 2px;
-        margin-right: 10px;
-        border:  0.5px solid  var(--exer-block) !important;
-        border-radius: var(--button-radius) !important;
-        
+    p
+    {
+        margin         : 8px 0;
+        font           : var(--box--text-font); 
+        line-height    : var(--text-lineheight);
     }
+
+    .equation,
+    .equation-star {
+        font-size: 15px;
+    }
+        
+    
 }
 
 
 .info-block {
-    padding-top: 20px;
-    padding-right: 10px;
-    padding-left: 10px;
-    margin: 20px -12px 0px;
-    /* font: normal 16px/24px "Source Sans Pro", sans-serif; */
-    background: color-mix(var(--info-block), white 90%);
-    border-left: 6px solid  var(--info-block) !important;
-    border-top: 1px solid  var(--info-block) !important;
-    border-right: 1px solid  var(--info-block) !important;
-    border-bottom: 1px solid  var(--info-block) !important;
-    /* font: */
-    /*     normal 15px/20px "Source Sans Pro", */
-    /*     sans-serif; */
 
+    .copiable-link {
+        background   : var(--info-block);     
+    }
     
     hr {
-        border: 1px dashed var(--info-block);
-    }
-
-    .info-upper {
-        padding-right: 30px;
-        padding-bottom: 5px;
-        margin-left:10px;
-        border-bottom: 1px solid var(--info-block);
-        line-height: 2.5;
+        border-color : var(--info-block);
     }
 
     .body {
-        padding-left: 10px;
-        padding-right: 10px;
-        font: normal 14px/20px "Source Sans Pro", sans-serif;
-    }
+        background   : var(--info-body-bg-color);         
+    }   
+}
 
-   
-    p {
-        margin: 8px 0;
-        font: normal 14px/20px
-              "Source Sans Pro",
-              sans-serif;
-        
-        line-height: 1.8;
-    }
 
-    .code {
-        background: none;
+.exer-block {
+    
+    .copiable-link {
+        background  : var(--exer-block);     
     }
+    
+    hr {
+       border-color : var(--exer-block);
+    }
+          
+    .body {
+        background  : var(--exer-body-bg-color);         
+    }   
 }
 
 .desc-block {
-    padding-top: 20px;
-    padding-right: 10px;
-    padding-left: 10px;
-    margin: 20px -12px 0px;
-    font: normal 16px/24px "Source Sans Pro", sans-serif;
-    background: color-mix(var(--desc-block), white 90%);
-    border-left: 6px solid  var(--desc-block) !important;
-    border-top: 1px solid  var(--desc-block) !important;
-    border-right: 1px solid  var(--desc-block) !important;
-    border-bottom: 1px solid  var(--desc-block) !important;
-    font:
-        normal 15px/20px "Source Sans Pro",
-        sans-serif;
+
+    .copiable-link{
+        background  : var(--desc-block);     
+    }
     
     hr {
-        border: 1px dashed var(--desc-block);
+       border-color : var(--desc-block);
     }
-    
-    .desc-upper {
-        padding-right: 30px;
-        padding-bottom: 5px;
-        margin-left: 10px;
-        border-bottom: 1px solid var(--desc-block);
-    }
-
+ 
     .body {
-        padding-left: 10px;
-        padding-right: 10px;
+        background  : var(--desc-body-bg-color);         
     }   
 }
 
 .theo-block {
-    padding: 10px;
-    padding-right: 0.1px;
-    padding-left: 0.1px;
-    margin: 20px -12px 20px;
-    font: normal 16px/24px "Source Sans Pro", sans-serif;
-    background: color-mix(var(--theo-block), white 90%);;
-    padding-right: 1ex;
-    padding-left: 2ex;
-    border-left: 6px solid var(--theo-block) !important;
-    border-top: 1px solid var(--theo-block) !important;
-    border-right: 1px solid var(--theo-block) !important;
-    border-bottom: 1px solid var(--theo-block) !important;
-    font:
-        normal 15px/20px "Source Sans Pro",
-        sans-serif;
-
+    
+    .copiable-link{
+        background   : var(--theo-block);     
+    }
     
     hr {
-        border: 1px dashed var(--theo-block);
+        border-color : var(--theo-block);
     }
-
-    .theo-upper {
-        padding-right: 30px;
-        padding-bottom: 5px;
-        margin-left: 10px;
-        border-bottom: 1px solid var(--theo-block);
-    }
-
+    
     .body {
-        padding-left: 10px;
-        padding-right: 10px;
+        background   : var(--theo-body-bg-color);         
     }   
 }
 
-/* Define the way `quotes' supposed to look */
-.quote {
-    margin: 20px;
-    padding-left: 10px;
-    font: lighter 16px/24px "Source Sans Pro", sans-serif;
-    border-left: 2px solid
-                 color-mix(color-mix(var(--header-color), brown 40%), black 50%); 
-    color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
+
+
+.quote
+{
+    margin       : 20px;
+    padding-left : 10px;
+    
+    color        : var(--quote-font-color);
+    
+    line-height  : var(--text-lineheight) !important;
+    font         : var(--quot-text-font);
+
+    .quote {
+        border-left: unset;
+    }
+    
 }
 
-/* Control the code environment display */
 
-pre {
+.code-header {
+    font        : var(--comm-text-font);
+    margin      : var(--margin-code-header);
+    font-weight : bold;
 
-    border:      0.5px solid color-mix(var(--header-color), black 20%);
-    border-radius: var(--button-radius);
-    
-    code {
-        font:        normal 13px/20px "Source Code Pro",
-                     Menlo, Consolas, Monaco, monospace;
-        
-        padding-left: 15px;
-        padding-right: 15px;
-        padding-bottom: 15px;
-        overflow-x:  auto;
-       
+    .copy-button {
+        position: absolute;
+        left: calc(var(--pdf-link-pos-left) - 2.5px);
+        background-color: var(--body-backgound-color);
+        border-color : var(--standard-border-color);
+        border-width : var(--standard-border-width);
+        border-style : var(--standard-border-style);
+        border-radius: var(--button-radius);
+        padding: 5px;
 
-       
-
-        
+        i {
+            color: var(--body-text-color);
+        }
     }
 
-     .hljs {
+    .copy-text {
+        opacity: 0;
+        float: right;
+        font-weight: normal;
+        transition: opacity 1.5s ease;
+    }
 
-            margin-top: -18px;
-        }
+    .copy-text-is-visible {
+        opacity: 1;
+        float: right;
+        font-weight: normal;
+        transition: opacity 1.5s ease;
+    }
+
+    .copy-button:hover {
+        background-color: var(--standard-border-color);
+    }
+
+    a {
+        float   : right;
+    }    
 }
 
 /* Header & Footer Settings ------------------------------------------------- */
 
 
-.chapterHead {
-    text-align: left;
-    position: relative;
-    
-    padding-top: 100px;
-    padding-bottom: 10px;
-    border-bottom:  0.2px solid #DCDCDC;
-    
-    font: bold 48px/48px "Source Sans Pro",
-          sans-serif;
-    color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-
-    line-height: 1.4;
-}
-
-
 /* Title Settings ----------------------------------------------------------- */
 
-.chapter-header {
-    font: italic 16px/30px "Source Sans Pro", sans-serif;
-    float: right;
-}
+.chapter-header,
+.section-header,
+.subsection-header,
+.subsubsection-header,
+.paragraph-header {
+    display             : flow-root;
+    
+    padding-bottom      : 5px;
 
-.section-header {
-    display: flow-root;
-    border-bottom: 1px solid var(--header-color);
-    margin: 71px 0 0 0;
-    padding-bottom: 1px;
+    color               : var(--chosen-science);    
 
-    /* Configure the PDF icon */
+    border-bottom-color : var(--standard-border-color);
+    border-bottom-width : var(--standard-border-width);
+    border-bottom-style : var(--standard-border-style);
+
+    :is(h1, h2, h3, h4, h5, h6) {
+        line-height         : var(--title-linewidth);
+    }
+    
     a {
-        color: red;
-        position: absolute;
-        left: 20px;
-        text-align: left;        
+        position        : absolute;
+
+        left            : var(--pdf-link-pos-left);
+        
+        color           : var(--pdf-link-color);                
+        text-align      : left;        
     }
 
     .number {
-        float: right;
-        font: bold 24px/24px "Source Sans Pro", sans-serif;
-        color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
+        float           : right;
+    }
+
+    .title {
+        float           : left;
+        
+        line-height     : var(--title-lineheight) !important;         
+        max-width       : 70%;
+    }   
+}
+
+.chapter-header {
+    
+    margin   : var(--margin-chapter-header);
+
+    .number {       
+        font : var(--chap-head-font);        
     }
     
     .title  {
-        float: left;
-        font: bold 24px/24px "Source Sans Pro", sans-serif;
-        color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-    }
+        font : var(--h2---text-font);
+    }    
+}   
 
-    
+.section-header,
+.subsection-header,
+.paragraph-header {
+    font   : bold 24px/24px "Source Sans Pro", sans-serif;
+
+}
+
+.section-header {    
+    margin : var(--margin-section-header);    
 }   
 
 .subsection-header {
-    display: flow-root;
-    border-bottom: 1px solid var(--header-color);
+    margin : var(--margin-subsection-header);    
+}
 
-    /* Configure the PDF icon */
-    a {
-        color: red;
-        position: absolute;
-        left: 0px;
-        text-align: left;        
-    }
+.paragraph-header {
+    display           : inline-block;
 
-    .number {
-        float: right;
-        font: bold 20px/24px "Source Sans Pro", sans-serif;
-        color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-         text-align: right;
+    margin            : var(--margin-paragraph-header) !important;
+    padding           : var(--padding-paragraph-header) !important;
+    
+    .title {
+        max-width     : unset;
     }
     
-    .title  {
-        float: left;
-        font: bold 20px/24px "Source Sans Pro", sans-serif;
-        color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-        text-align: left;
+    h6 {
+        margin-bottom : 10px;
     }
 }
 
-.subsubsectionHead {
-    color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-    padding-bottom: 2px;
-    border-bottom:  0.2px solid #DCDCDC;
-    font: bold 16px/24px "Source Sans Pro",
-          sans-serif;
 
+@media only screen and (max-width: 1200px){
+
+
+    .code-wrapper {
+        width: calc(100vw);
+        background-color: var(--code-bg-color);
+        position: relative;
+        left: calc(var(--margin-article--tablet) * -1);
+        pre {
+            transform: translateX(var(--margin-article--tablet));            
+        }
+    }
+
+     .footer-wrapper {
+        width: calc(100vw);
+        position: relative;
+        left: calc(var(--margin-article--tablet) * -1);
+        
+        .author-notes, 
+        .footer  {
+            transform: translateX(var(--margin-article--tablet));            
+        }
+    }
+
+
+    .crosslinks-wrapper {
+        width: calc(100vw);
+        left: calc(var(--margin-article--tablet) * -1);
+        .crosslinks-top {
+            transform: translateX(var(--margin-article--tablet));  
+        }
+
+    }
+ 
+    .button-group {
+        .dropdown {
+            display: none;
+        }
+
+           .small-button {
+        padding-right: 20px;
+    }
+
+    }
+    
+    .chapter-header,
+    .section-header,
+    .subsection-header,
+    .subsubsection-header,
+    .paragraph-header {
+        a {
+            display: none;
+        }
+    }
 }
 
-.paragraphHead {
-    color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-    padding-bottom: 2px;
-    border-bottom:  0.2px solid #DCDCDC;
-    font: bold 16px/24px "Source Sans Pro",
-          sans-serif;
-    margin-right: 20px;
-
-
-}
-
-/* Control how the page is displayed on the current page */
-.chapter {
-    padding-top: 120px;
-    text-align: justify;
-    text-justify: inter-word;
-    border-right: 1px solid #DCDCDC;
-    padding-right: 30px;
-    padding-left: 15px;
-}
 
 /* Define the visual look of the chapter TOC */
 .sectionTOCS:before {
     
-    border-bottom: 1px solid var(--header-color);
+    border-bottom: 1px solid var(--dropdown-bg-color);
     content: "Chapter Table of Contents \A\A";
     white-space: pre;
     font: bold 20px/30px "Source Sans Pro", sans-serif;
 }
 
 .sectionTOCS {
-    margin-top: 40px;
-    outline-width: 2;
+    /* Control how the section title is shown within the chapter page */
+    margin-top    : 40px;
+    outline-width : 2;
+    line-height   : var(--text-lineheight);
+    border        : 2px solid lightgray;
+    background    : var(--table-row-bg-color);
+    padding       : 20px;
 
     .subsectionToc {
         margin-left: 50px;
@@ -890,647 +2108,167 @@ pre {
     
     .likesubsubsectionToc {
         margin: 70px;
-    }
-
-    
+    }  
 }
 
 
+.paragraphTOCS {
+    /* We remove this TOC from main chapter page as it is unnecessary */
+    display: none;
 
-
-/* SCREEN SPECIFIC SETTINGS ************************************************* */
-
-/*
-  All screen specific size control are given here from largest screen to the
-  smallest screen.
-*/
-
-article {
-    position: relative;
-    width: 700px;
-    margin: 0 auto 0 384px;
-}
-
-@media only screen and (min-width: 1200px) and (max-width: 1420px) {
-    /*
-      Here we have to make sure the content fits the screen and therefore we
-      have to disable all the navigation by defauly and shift the article to
-      left to maintain readability.
-   */
-
-    nav {
-        display: none;
-    }
-    
-    article {
-        /* We also going to shift the article to left. */
-        position: relative;
-        width:    700px;
-        margin:   0 auto 0 150px;
-    }    
 }
 
 
 @media only screen and (min-width: 1200px) {
 
-    .section-header {
-        a {
-            left: -20px;       
-        }
-    }
-
-     .subsection-header {
-        a {
-            left: -20px;       
-        }
-    }
-
-    .margin-comment {
-
-        .ellipsis {
-            color: #1481b8;
-            text-decoration: none;
-            border-bottom: solid 1px rgba(222, 233, 237, 0);
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .ellipsis:hover {
-            color: #1481b8;
-            border-bottom: solid 1px #dee9ed;
-        }
-        
-        .sidenote {
-            position: absolute;
-            right: -300px;
-            text-align: left;
-            width: 250px;
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            display: none;
-            background: color-mix(var(--header-color), white 50%);
-            border: 1px solid color-mix(var(--header-color), black 20%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            z-index: 999;
-              
-        }
-
-        .sidenote::before {
-            content:  "Anectode\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-        }
-        
-        .ellipsis:hover~.sidenote  {
-            color: black;
-            display: block;
-        }
-    }
-
-    /* Glossary Settings */
-
-    .acronym {
-
-        .acronym-short {
-            color: black;
-            text-decoration: none;
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .acronym-short:hover {
-            color: black;
-        }
-
-        .acronym-long:before {
-            content: "Definition\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-            
-        }
-
-        
-        .acronym-long:after {
-            content: "\A\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-            
-        }
-        
-        .acronym-detail {
-            color: black;
-            position: absolute;
-            right: -300px;
-            text-align: left;
-            width: 250px;
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            display: none;
-            background: color-mix(var(--header-color), white 50%);
-            border: 1px solid color-mix(var(--header-color), black 20%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            z-index: 999;
-        }
-
-        .acronym-short:hover~.acronym-detail  {
-            color: black;
-            display: block;        
-        }
-    }
-
-
-    .cite {
-
-        .cite-show {
-            color: #1481b8;
-            /* Make sure it is superscript */
-            position: relative;
-            top: -0.5em;
-            font-size: 80%;
-            text-decoration: none;
-            border-bottom: solid 1px rgba(222, 233, 237, 0);
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .cite-show:hover {
-            color: #1481b8;
-            border-bottom: solid 1px #dee9ed;
-        }
-        
-        .cite-detail {
-            position: absolute;
-            right: -300px;
-            text-align: left;
-            width: 250px;
-            display: none;
-            background: color-mix(var(--header-color), white 50%);
-             border: 1px solid color-mix(var(--header-color), black 20%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            z-index: 999;
-        }
-
-
-        .cite-detail::before {
-            content:  "Reference:\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-        }
-        
-        .cite-show:hover~.cite-detail  {
-            color: black;
-            display: block;        
-        }
-
-        .cite-show:checked~.cite-detail  {
-            color: black;
-            display: block;
-            font: italic 12px/20px "Source Sans Pro", sans-serif;
-        }
-    }
-
-    .footer {
-
-        border-top: 1px solid #DCDCDC;
-        padding-top: 20px;
-        padding-bottom: 20px;
-        width: 800 px;
-        line-height: 2;
-        font: 12px/18px "Source Sans Pro", sans-serif;
-        .footer-left {
-            white-space: pre;
-        }
-        
-    }
-
-      .header-lecture-grade {
-                font: bold 20px/16px "Source Sans Pro", sans-serif;
-            }
-            .header-lecture-name {
-                font: bold 20px/16px "Source Sans Pro", sans-serif;
-            }
     
-    
-    .header {
-        
-        /* position: fixed; */
-        width: 100%;
-        padding-top: 30px;
-        padding-bottom: 30px;
-        /* border-bottom: 1px solid black; */
-        /* background: */
-        /*     linear-gradient( */
-        /*         to bottom, */
-        /*         var(--header-color) 0%, */
-        /*         var(--header-color-05) 60%, */
-        /*         var(--header-color-10) 100% */
-        /*     ); */
-        z-index: 100;
-        /* box-shadow: 10px 0 10px -2px #888; */
+    .crosslinks-top {
 
-        .header-left {
-            white-space: pre;
-            float: left;
-           margin: 18px 36px;
-        }
-        
-        .header-lecture-lecture {
-            font: bold 24px/20px "Source Sans Pro", sans-serif;
-        }
-
-        .header-right {
-            white-space: pre-line;
-            float: left;
-            margin: 18px 36px;
-
-        }
-
-        
-    }
-
-    
-    
-}
-
-
-
-
-@media only screen and (min-width: 1280px){
-
-    /* Make sure margins are placed on the right edge of the page */
-    .margin-comment {
-
-        .ellipsis {
-            color: #1481b8;
-            text-decoration: none;
-            border-bottom: solid 1px rgba(222, 233, 237, 0);
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .ellipsis:hover {
-            color: #1481b8;
-            border-bottom: solid 1px #dee9ed;
-        }
-        
-        .sidenote {
-            position: absolute;
-            right: -300px;
-            text-align: left;
-            width: 250px;
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
+        .nav-info {
             display: none;
-            background: color-mix(var(--header-color), white 50%);
-            border: 1px solid color-mix(var(--header-color), black 20%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            z-index: 999;
-            
         }
 
-        .sidenote::before {
-            content:  "Anectode\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-        }
-        
-        .ellipsis:hover~.sidenote  {
-            color: black;
-            display: block;
-            
-        }
     }
 
-    /* Glossary Settings */
-
-    .acronym {
-
-        .acronym-short {
-            color: black;
-            text-decoration: none;
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .acronym-short:hover {
-            color: black;
-        }
-
-        .acronym-long:before {
-            content: "Definition\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-                        
-        }
-
-        
-        .acronym-long:after {
-            content: "\A\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-                        
-        }
-        
-        .acronym-detail {
-            color: black;
-            position: absolute;
-            right: -300px;
-            text-align: left;
-            width: 250px;
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            display: none;
-            background: color-mix(var(--header-color), white 50%);
-            border: 0.5px solid color-mix(var(--header-color), white 20%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            z-index: 999;
-        }
-
-        .acronym-short:hover~.acronym-detail  {
-            color: black;
-            display: block;        
-        }
-    }
-
-
-    .cite {
-
-        .cite-show {
-            color: #1481b8;
-            /* Make sure it is superscript */
-            position: relative;
-            top: -0.5em;
-            font-size: 80%;
-            text-decoration: none;
-            border-bottom: solid 1px rgba(222, 233, 237, 0);
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .cite-show:hover {
-            color: #1481b8;
-            border-bottom: solid 1px #dee9ed;
-        }
-        
-        .cite-detail {
-            position: absolute;
-            right: -300px;
-            text-align: left;
-            width: 250px;
-            display: none;
-            background: color-mix(var(--header-color), white 50%);
-            border: 0.5px solid color-mix(var(--header-color), white 20%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            z-index: 999;
-        }
-
-
-        .cite-detail::before {
-            content:  "Reference:\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-        }
-        
-        .cite-show:hover~.cite-detail  {
-            color: black;
-            display: block;        
-        }
-
-        .cite-show:checked~.cite-detail  {
-            color: black;
-            display: block;
-            font: italic 12px/20px "Source Sans Pro", sans-serif;
-        }
-    }
-}
-
-
-
-
-
-@media only screen and (max-width: 630px) {
-    article.chapter h2 a::before,
-    article.chapter h3 a::before {
-        left: -24px;
-        width: 24px;
-    }
-
-    article.contents h2 .num,
-    article.contents li .num {
-        width: 28px;
-    }
-    article.contents ol,
-    article.contents ul {
-        margin-left: 0;
-    }
-    article.contents li {
-        padding-left: 0;
-    }
-}
-
-
-
-@media only screen and (max-width: 580px) {
-
-    /* Control the view of PDF file link as mobile users won't need it */
-    h2,
-    h3,
-    h4 {
-        a {
-            svg {
-                visibility: hidden;
-            }
-        }
-    }
-
-    /* Control the view of code-type information as the screen is too small
-       to fit it */
-    .code-lang {
-        visibility: hidden;
-    }
-
-    article.chapter h2 {
-        margin-top: 64px;
-        padding-bottom: 2px;
-        font-size: 22px;
-        line-height: 22px;
-    }
-    
-    article.chapter h3 {
-        margin-top: 64px;
-        padding-bottom: 0;
-        font-size: 20px;
-    }
-
-     article.contents h2 {
-        margin: 19px 0 6px 0;
-        font-size: 17px;
-        line-height: 22px;
-    }
-    article.contents h3 {
-        padding: 1px 0 2px 0;
-        font-size: 17px;
-        line-height: 22px;
-    }
-    article.contents p {
-        font-size: 15px;
-        line-height: 22px;
-    }
-    article.contents ol,
-    article.contents ul {
-        padding-bottom: 8px;
-    }
-    article.contents li {
-        font-size: 14px;
-        line-height: 22px;
-        padding: 4px 0 3px 0;
-    }
-
+     
     article {
-        margin: 0 auto 0 50px;
+        position : relative;
+        width    : var(--article-width);
+        margin   : var(--margin-article);
     }
+
     
+  
+    
+
+    /* Glossary Settings */
+
+    .acronym {
+
+        a {
+            color: var(--acronym-font-color) !important;
+        }
+
+        .acronym-short {
+            color: black;
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.4s ease;
+        }
+
+        .acronym-short:hover {
+            color: black;
+        }
+
+        .acronym-long:before {
+            content: "Definition\A";
+            white-space: pre;
+            font: bold 12px/20px "Source Sans Pro", sans-serif;
+            
+        }
+
+        
+        .acronym-long:after {
+            content: "\A\A";
+            white-space: pre;
+            font: bold 12px/20px "Source Sans Pro", sans-serif;
+            
+        }
+
+       
+        .acronym-detail {
+
+            right: -300px;
+            text-align: left;
+            width: 250px;
+            font: normal 12px/20px "Source Sans Pro", sans-serif;
+            display: none;
+            background: var(--comment-block-bg-color);
+            border: 1px solid black;
+            font: normal 12px/20px "Source Sans Pro", sans-serif;
+            padding: 10px;
+            z-index: 999;
+
+            .acronym-long {
+                a {
+                    font-weight: bolder;
+                }
+            }
+            
+            .acronym-desc {
+                a {
+                    color: black !important; 
+                }
+            }
+        }
+
+        .acronym-short:hover~.acronym-detail  {
+            color: black !important;
+            display: block;        
+        }
+    }
+
+
+    .cite {
+
+        .cite-show {
+            color: #1481b8;
+            /* Make sure it is superscript */
+            position: relative;
+            top: -0.5em;
+            font-size: 80%;
+            text-decoration: none;
+            border-bottom: solid 1px rgba(222, 233, 237, 0);
+            transition: color 0.2s ease, border-color 0.4s ease;
+        }
+
+        .cite-show:hover {
+            color: #1481b8;
+            border-bottom: solid 1px #dee9ed;
+        }
+        
+        .cite-detail::before {
+            content:  "Reference:\A";
+            white-space: pre;
+            font: bold 12px/20px "Source Sans Pro", sans-serif;
+        }
+        
+        .cite-show:hover~.cite-detail  {
+            color: black;
+            display: block;        
+        }
+
+        .cite-show:checked~.cite-detail  {
+            color: black;
+            display: block;
+            font: italic 12px/20px "Source Sans Pro", sans-serif;
+        }
+    }
 }
 
 
 
-
-
-
-body, img {
-    margin: 0;
-}
-
-img {
-    outline: none;
-}
-
-
-
-
-.emdash {
-    white-space: nowrap;
-}
-
-.small-caps {
-    font-weight: 600;
-    font-size: 13px;
-}
 
 a {
-    color: #1481b8;
+    color: var(--link-font-color);
     text-decoration: none;
     border-bottom: solid 1px rgba(222, 233, 237, 0);
-    transition:
-        color 0.2s ease,
-        border-color 0.4s ease;
+    transition: color 0.2s ease, border-color 0.4s ease;
 }
 
 a:hover {
-    color: #1481b8;
-    border-bottom: solid 1px #dee9ed;
+    color: var(--link-font-color);
+    border-bottom: solid 1px var(--link-font-color);
 }
 
 
-/* Control how the Table of Contents is presented */
-
-nav {
-    font:
-        800 15px/30px "Source Sans Pro",
-        sans-serif;
-
-    color: white;
-    overflow: auto;
-    white-space: pre;
-
-    .sectionToc {
-        margin-top: 30px;
-    }
-    
-    .toc{
-        margin: 18px 36px;
-        text-wrap: stable;
-    }
-
-
-
-
-}
-
-
-.crosslinks-bottom {
-    margin-top: 20px;
-    margin-bottom:10px;
-}
-
-
-
-nav a:hover {
-    color: #dee9ed;
-    text-decoration: none;
-    border-bottom: none;
-}
-
-nav img {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 55px 48px 23px 48px;
-}
-
-
-
-nav.wide {
-    scrollbar-color: color-mix(var(--chosen-science), black 20%)
-                     var(--chosen-science);
-    scrollbar-width: thin;
-    position: fixed;
-    width: 336px;
-    z-index: 10;
-    height: 100%;
-    border-right: 0.1px solid black;
-    max-height: calc(100vh) !important;
-}
-
-nav.wide .contents {
-    margin: 20px 30px;
-}
 
 .mathjax-env {
-  overflow-x: auto;
-  display: block;
+    overflow-x: auto;
+    display: block;
 }
 
 
-.lecture-materials {
-    background:  color-mix(var(--chosen-science), black 20%);
-    width: 336px;
-    margin-left: -36px;
-    border-bottom: 1px solid color-mix(var(--chosen-science), white 15%);
-    border-top: 1px solid color-mix(var(--chosen-science), white 15%);
 
-    .lecture-materials-title {
-        margin-left: 36px;
-        margin-bottom: -30px;
-        padding-top:10px;
-        
-        
-    }
-
-    .lecture-materials-body {
-
-        margin-bottom: -20px;
-    }
-
-    
-    .lecture-book,
-    .tutorial-book,
-    .laboratory-book,
-    .lecture-slide,
-    .lecture-handout,
-    .assignments,
-    .exams {
-        padding: 56px;
-        color: color-mix(white, var(--chosen-science) 30%);
-        font: normal 12px/15px "Source Sans Pro", sans-serif;
-    }
-    
-}
 
 .math {
     display: inline;
@@ -1546,523 +2284,79 @@ nav.wide .contents {
 
 
 
-.left {
-    float: left;
+ img {
+     max-width: 100%;
+     outline: none;
 }
 
-.right {
-    float: right;
-}
+/* LIST AND DESCRIPTION SETTINGS -------------------------------------------- */
 
+li
+{
+    /*
+      Control how the lists behave, we also need to overwrite some settings in
+      regards to the paragraph settings.
+   */
+    padding         : 0;
 
-.em {
-    padding: 0 0.1em;
-    white-space: nowrap;
-}
-
-
-pre {
-    font:
-        normal 13px/20px "Source Code Pro",
-        Menlo,
-        Consolas,
-        Monaco,
-        monospace;
-    margin: 0;
-    padding: 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-
-
-article h2 {
-    position: relative;
-    font: 48px/48px "Source Sans Pro", sans-serif;
-    padding: 109px 0 19px 0;
-    z-index: 2;
-}
-
-article h4 {
-    font: bold 24px/40px "Source Sans Pro", sans-serif;
-    margin: 50px 0 0 0;
-    padding-bottom: 1px;
-}
-
-article h1.part {
-    font: 600 36px/48px "Source Sans Pro", sans-serif;
-    padding: 108px 0 20px 0;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Configure the header of articles */
-
-
-/* .author-notes { */
-/*     width: 400px; */
-/*     text-align: left; */
-/*     padding-bottom: 30px; */
-/*     font: italic 12px/20px "Source Sans Pro", sans-serif; */
-/* } */
-
-article p {
-    margin: 24px 0;
-    line-height: 1.8;
-}
-
-article ol,
-article ul {
-    margin: 24px 0;
-    padding: 0 0 0 24px;
-}
-
-article img {
-    max-width: 100%;
-}
-
-article img.wide {
-    max-width: none;
-    width: 912px;
-}
-
-
-
-aside {
-    color:#5985a6;
-    position: absolute;
-    text-align: left;
-    right: -300px;
-    width: 250px;
-    font:
-        normal 12px/20px "Source Sans Pro",
-        sans-serif;
-    border-top: solid 1px #dee9ed;
-}
-
-aside p {
-    margin: 20px 0;
-}
-
-aside p:first-child,
-aside img:first-child {
-    margin-top: 4px;
-}
-aside p:last-child {
-    margin-bottom: 4px;
-}
-aside code {
-    font-size: 14px;
-    border-radius: 2px;
-    padding: 1px 2px;
-}
-
-aside .codehilite {
-    padding: 6px;
-    margin: -12px 0;
-}
-
-aside .codehilite:last-child {
-    margin-bottom: 4px;
-}
-
-aside img.above {
-    position: absolute;
-    bottom: 100%;
-    margin-bottom: 16px;
-}
-
-aside blockquote {
-    margin: 20px 0;
-}
-
-aside blockquote::before,
-aside blockquote::after {
-    content: none;
-}
-
-aside blockquote p {
-    margin: 0 12px;
-    font: italic 15px/20px "Source Sans Pro", sans-serif;
-    color: inherit;
-}
-
-aside.bottom {
-    border-top: none;
-    border-bottom: solid 1px #dee9ed;
-}
-
-
-footer {
-    position: relative;
-    border-top: solid 1px #dee9ed;
-    color: #7aa0b8;
-    font: 400 15px "Source Sans Pro", sans-serif;
-    text-align: center;
-    margin: 48px 0;
-    padding-top: 48px;
-    padding: 30px 0 30px;
-}
-
-footer a,
-footer a:hover {
-    border: none;
-}
-
-footer .next {
-    right: 0;
-    top: -13px;
-    padding-left: 4px;
-    background: #fff;
-    font: 400 17px/24px "Source Sans Pro", sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-footer .next:hover {
-    color: #004466;
-    border: none;
-}
-
-
-
-@media only screen and (min-width:580px) and (max-width: 960px) {
-    /* Screen size for vertical tablets (i.e., iPad) */
-    body {
-        margin: 0px;
+    p {
+        line-height : 2 !important;
+        margin      : 10px !important;
+        text-align  : left !important;
     }
-
-    article {
-        position: relative;
-        width: 600px;
-        margin: 0 auto 0 100px;
-    }
-
-    nav {
-        display: none;
-    }
-       
-    .page {
-        margin: 0px;
-        width: inherit;
-    }
-
-    article {
-        margin: 0;
-    }
-    
-
-    .chapter {
-        padding-top: 120px;
-        text-align: justify;
-        text-justify: inter-word;
-        border-right: 0px;
-        padding-left: 80px;
-        padding-right: 80px;
-    }
-    
-
-  
-
-    .crosslinks-top {
-        padding-left: 80px;
-        padding-right: 80px;
-    }
+}
 
 
-    aside {
-        position: inherit;
-        right: inherit;
-        width: inherit;
-        border-bottom: solid 1px #dee9ed;
-    }
+li                  ::marker
+{
+    font-weight     : bold;
+    font-size       : 1em;
+}
 
-    .section-header {
-        a {
-            left: 50px;
+dl
+{
+    display                     : grid;
+    grid-template-columns       : max-content auto;
+    line-height                 : var(--text-lineheight);
+
+    dt
+    {
+        font-weight             : bold;
+        padding                 : 0 10px 0 0;
+        color: var(--description-list-header-font-color) !important;
+
+        span {
+            color: var(--description-list-header-font-color) !important;
         }
     }
 
-    .subsection-header {
-        a {
-            left: 50px;
-        }
+    dt.description
+    {    
+        text-decoration         : underline;
+        text-underline-position : under;
     }
 
-}
-
-
-
-dl {
-    display: grid;
-    grid-template-columns: max-content auto;
-}
-
-
-
-dt {
-    font-weight: bold;
-    padding: 0 10px 0 0;
-    /* grid-column-start: 1; */
-}
-
-
-@media only screen and (min-width: 960px) and (max-width: 1200px) {
-
-    body {
-        margin: 0;
-    }
-
-    .chapter {
-        padding-top: 80px;
-        border-right: none;
-    }
-
-    article {
-        margin-left: 15%;
-        margin-right:15%;
-        width: auto;
-        
-    }
-
-    .margin-comment {
-
-        
-
-        .ellipsis {
-            display: none;
-        }
-
-        
-        .sidenote::before {
-            content:  "[";
-            font: normal 16px/24px "Source Sans Pro", sans-serif;
-            white-space: pre;
-        }
-        
-        .sidenote {
-            position: initial;
-            color: color-mix(var(--link-color), black 20%);
-            font: italic 16px/24px "Source Sans Pro", sans-serif;
-            border-top: none;
-        }
-
-         .sidenote::after {
-            content: "]";
-            font: normal 16px/24px "Source Sans Pro", sans-serif;
-        }
-        
-    }
-
-    .section-header {
-
-        a {
-            left: -20px;
-        }
-    }
-
-    .subsection-header {
-
-        a {
-            left: -20px;
-        }
-    }
-    
-    nav {
-        .wide {
-            visibility: hidden;
-        }
-        
-        columns: 1;
-        position: relative;
-        
-        white-space: pre;
-
-        .chapterToc {
-            padding: 12px 0 0 36px;
-            font:
-                normal 16px/24px "Source Sans Pro",
-                sans-serif;
-            color: #7aa0b8;
-            list-style-type: none;
-            line-height: 30px;
-            font-weight: bold;
-        }
-
-        .sectionToc {
-            padding: 12px 0 0 36px;
-            font:
-                normal 16px/24px "Source Sans Pro",
-                sans-serif;
-            color: #7aa0b8;
-            list-style-type: none;
-            line-height: 30px;
-        }
-        
-        .addchapToc {
-            padding: 12px 0 0 36px;
-            font:
-                normal 16px/24px "Source Sans Pro",
-                sans-serif;
-            color: #7aa0b8;
-            list-style-type: none;
-            line-height: 30px;
-            font-weight: bold;
-        }
+    dd
+    {
+        margin                  : 0px;
     }
 }
 
-nav{
-    /* background: color-mix(var(--header-color), white 50%); */
+.table {
 
+    dt {
+        text-decoration         : underline;
+        text-underline-position : under;
 
-    /* Define the style of a TOC */
-
-    .toc {    
-        columns: 1;
-        position: relative;
-        width: 240px;
-        padding: 0px 0 0px 0;
-        white-space: pre;
-
-
-        .chapterToc {
-            margin-top: 40px;
-            font: bold 16px/24px "Source Sans Pro", sans-serif;
-            color: white ;
-            
-            border-bottom: 1px solid color-mix(var(--chosen-science), white 15%);
-            display: flow-root;
-
-            
-            .number {
-                font: bold 16px/24px "Source Sans Pro", sans-serif;
-                float: right;
-            }
-            
-            .title {
-                white-space: initial;
-                float: inherit;
-                width: 200px;
-
-                a{
-                    color: white ;
-                }
-            }
-        }
-        
-
-        .sectionToc {
-            padding-bottom: 10px;
-
-            font: normal 16px/24px "Source Sans Pro", sans-serif;
-            color: white ;
-            display: flow-root;
-            .number {
-                float: right;
-            } 
-            .title {
-                white-space: normal;
-                float: inherit;
-                padding-right: 10px;
-                a{
-                    color: white ;
-                }
-            }
-        }
-
-        .subsectionToc {
-            padding: 0px 0 0 20px;
-            font: normal 12px/15px "Source Sans Pro", sans-serif;
-            color: white;
-            
-            line-height: 20px;
-            display: flow-root;
-
-            .number {
-                float: right;
-                color: color-mix(white, var(--chosen-science) 30%);
-            } 
-            
-            .title {
-                white-space: normal;
-                float: inherit;
-                padding-right: 10px;
-                a{
-                    color: color-mix(white, var(--chosen-science) 30%);
-                }
-            }
-            
-        }
-
-        .addchapToc { 
-            padding: 12px 0 0 36px;
-            font:
-                normal 16px/24px "Source Sans Pro",
-                sans-serif;
-            color: #7aa0b8;
-            list-style-type: none;
-            line-height: 30px;
-            font-weight: bold;
+        code {
+            text-decoration         : unset;
+            text-underline-position : unset;
         }
     }
-    
+   
 }
 
-/* List length of the bibliography */
-dl.thebibliography {
-    width: 700px;
-}
-
-/* Numbering colour  */
-dt.thebibliography {
-    color: #821131;
-}
-
-
-
-
-
-
-.addchapHead {
-    position: relative;
-    font:
-        48px/48px "Source Sans Pro",
-        sans-serif;
-    padding: 109px 0 19px 0;
-    z-index: 2;
-}
-
-
-.keyboard-help-menu {
-    visibility: hidden;
-    width: 20%;
-    margin-left: auto;
-    margin-right: auto;
-    position: fixed;
-    top: 30%;
-    left: 40%;
-    padding: 40px;
-    z-index: 999;
-    border-radius: var(--button-radius);
-    background: color-mix(var(--header-color), white 50%);
-    border: 0.5px solid color-mix(var(--header-color), black 20%);
-
-    kbd {
-        float: left;
-    }
-
-    .description {
-        float: right;
-    }
-}
-
-.webbook-logo {
-
-    width: 40%;
-    float: right;
-
-}
+/* -------------------------------------------------------------------------- */
 
 
 .caption {
@@ -2076,360 +2370,1480 @@ dt.thebibliography {
 }
 
 
+/* Margin Items Settings ---------------------------------------------------- */
+
+.margin {
+    .ellipsis {
+        color           : var(--link-font-color);
+        text-decoration : none;
+        transition      : color 0.2s ease, border-color 0.4s ease;
+        font-size       : x-small;
+        vertical-align  : super;
+        font-weight     : bold;
+        
+    }
+}
+
+
+/* Make sure margins are placed on the right edge of the page */
+.margin-comment {
+
+    .ellipsis {
+        color           : var(--link-font-color);
+        text-decoration : none;
+        transition      : color 0.2s ease, border-color 0.4s ease;
+        font-size       : x-small;
+        vertical-align  : super;
+        font-weight     : bold;
+    }
+
+    .ellipsis:hover {
+        border-bottom : solid 1px #dee9ed;
+    }
+    
+    .sidenote {
+        .ellipsis {
+
+            text-decoration : none;
+            transition      : color 0.2s ease, border-color 0.4s ease;
+            color           : black;
+            font-weight     : bold;
+            margin-right    : 2px;
+        }
+    }
+
+    .sidenote::before {
+        content:  "Anectode\A";
+        white-space: pre;
+        font-weight: bold;
+    }
+    
+    .ellipsis:hover~.sidenote  {
+        color: black;
+        display: block;        
+    }
+}
+
+/* Glossary Settings */
+
+.cite-detail,
+.acronym-detail {                
+    position   : fixed;
+    left       : var(--right-margin-width);
+    top        : 70px;
+    right      : var(--comment-block-right-distance);
+    max-height : calc(100vh - 200px);
+    overflow-y : auto;
+    max-width  : var(--comment-block-max-width);
+    display    : none;
+    font       : var(--comm-text-font);
+    background : var(--comment-block-bg-color);        
+    border     : 1px solid var(--comment-block-border-color);
+    color      : var(--comment-block-font-color) !important;
+    box-shadow : var(--margin-shadow-config);
+    
+    padding    : 15px;        
+    z-index    : 999;
+}
+
+.margin{
+    .figure,
+.sidenote {
+    display: block;
+    position: absolute;
+    top: unset;
+    width: 250px;
+    left: unset;
+    right: -300px;
+    max-height: unset;
+    
+}
+}
+
+
+/* Make sure margins are placed on the right edge of the page */
+.margin-comment {
+
+    .ellipsis {
+        color           : var(--link-font-color);
+        text-decoration : none;
+        transition      : color 0.2s ease, border-color 0.4s ease;
+        font-size       : x-small;
+        vertical-align  : super;
+        font-weight     : bold;
+    }
+
+    .ellipsis:hover {
+        border-bottom : solid 1px var(--link-font-color);
+        text-decoration: underline;
+    text-underline-position: under;
+    }
+    
+    .sidenote {
+        position   : absolute; 
+        right      : -300px;
+        max-width  : var(--sidenote-max-width);
+        padding    : 10px;
+        font       : var(--side-text-font);
+        color : var(--sidenote-text-color)
+        line-height: 1.5;
+        text-align : left;
+        
+        display    : none;
+        background : var(--comment-block-bg-color);
+        border     : 1px solid var(--comment-block-border-color);
+        z-index    : 999;
+        box-shadow: var(--margin-shadow-config);
+
+        .ellipsis {
+
+            text-decoration : none;
+            transition      : color 0.2s ease, border-color 0.4s ease;
+            color           : black;
+            font-weight     : bold;
+            margin-right    : 2px;
+        }
+    }
+
+    .sidenote::before {
+        content:  "Anectode\A";
+        white-space: pre;
+        font: bold 12px/20px "Source Sans Pro", sans-serif;
+    }
+    
+    .ellipsis:hover~.sidenote  {
+        color: var(--body-text-color);
+        display: block;
+        transition: display 1.5s ease;
+    }
+}
+
+
+.acronym {    
+    .acronym-short {
+        text-decoration: none;
+        transition: color 0.2s ease, border-color 0.4s ease;  0.4s ease;
+    }
+
+    .acronym-long:before {
+        color: var(--comment-block-font-color);
+        content: "Definition\A";
+        white-space: pre;
+        font: var(--side-text-font);
+        font-weight: bold;
+        
+    }
+    
+    .acronym-long:after {
+        content: "\A\A";
+        white-space: pre;
+        font: var(--side-text-font);
+        
+    }
+       
+    .acronym-detail {    
+     .acronym-desc {
+            a{ 
+                color      : var(--comment-block-font-color) !important;
+            }
+     }
+    }
+
+    
+    .acronym-short:hover~.acronym-detail  {
+        color: var(--comment-block-font-color); !important
+                                                display: block;
+        
+    }
+}
+
+
+.cite {
+
+    .cite-show {
+        color: var(--citation-font-color) !important;
+        /* Make sure it is superscript */
+        position: relative;
+        top: -0.5em;
+        font-size: 80%;
+        text-decoration: none;
+        border-bottom: solid 1px rgba(222, 233, 237, 0);
+        transition: color 0.2s ease, border-color 0.4s ease;
+    }
+
+    .cite-show:hover {
+        color: var(--citation-font-color);
+        border-bottom: solid 1px #dee9ed;
+    }
+
+    .cite-detail::before {
+        content:  "Reference:\A";
+        white-space: pre;
+        font: bold 12px/20px "Source Sans Pro", sans-serif;
+    }
+    
+    .cite-show:hover~.cite-detail  {
+        color: black;
+        display: block;        
+    }
+
+    .cite-show:checked~.cite-detail  {
+        color: black;
+        display: block;
+        font: italic 12px/20px "Source Sans Pro", sans-serif;
+    }
+}
+
+@media only screen and (max-width: 1420px) {
+
+
+
+
+    .margin
+    {
+        .sidenote
+        {
+            position: sticky;
+            .copiable-link
+            {
+                display: none;
+            }
+        }
+    }
+}
+
+
+@media only screen and (min-width: 1420px) {
+
+
+pre {    
+    
+    code{        
+        padding : var(--padding-code-block) !important;
+        overflow-x     :  auto;
+       
+    }
+
+    .hljs
+    {
+        overflow-x: auto;
+    }
+}
+  
+    
+  
+}
+
 @media only screen and (min-width: 1200px) {
+
     
-
-    .footer {
-
-        border-top: 1px solid #DCDCDC;
-        padding-top: 20px;
-        padding-bottom: 20px;
-        width: 800 px;
-        line-height: 2;
-        font: 12px/18px "Source Sans Pro", sans-serif;
-        .footer-left {
-            white-space: pre;
-        }
-        
-    }
-
-    .header-lecture-grade {
-        font: bold 20px/16px "Source Sans Pro", sans-serif;
-    }
-    .header-lecture-name {
-        font: bold 20px/16px "Source Sans Pro", sans-serif;
-        text-wrap: auto;
-    }
-
-
-    .section-header {
-        a {
-            left: -20px;
-        }
-    }
-    
-    .header {
-        
-        /* position: fixed; */
-        width: 100%;
-        padding-top: 30px;
-        padding-bottom: 30px;
-        /* border-bottom: 1px solid black; */
-        /* background: */
-        /*     linear-gradient( */
-        /*         to bottom, */
-        /*         var(--header-color) 0%, */
-        /*         var(--header-color-05) 60%, */
-        /*         var(--header-color-10) 100% */
-        /*     ); */
-        z-index: 100;
-        /* box-shadow: 10px 0 10px -2px #888; */
-
-        .header-left {
-            white-space: pre;
-            float: left;
-            margin: 18px 36px;
-        }
-        
-        .header-lecture-lecture {
-            font: bold 24px/20px "Source Sans Pro", sans-serif;
-        }
-
-        .header-right {
-            white-space: pre-line;
-            float: left;
-            margin: 18px 36px;
-
+    .code-wrapper {
+        width: calc(100vw);
+        background-color: var(--code-bg-color);
+        position: relative;
+        left: calc(var(--nav-width) * -1 + var(--nav-article-gap-width) * -1 +  var(--padding-chapter-left) * -1 );
+        z-index: -100;    
+        pre {
+            max-width: var(--article-width);
+            transform: translateX(calc(var(--nav-width) + var(--nav-article-gap-width) +  var(--padding-chapter-left)));
             
         }
 
+      
         
+    }
+    
+    .crosslinks-top {
+        .nav-full {
+            display: none; !important
+        }
+
+        .nav-side {
+            display: unset !important;
+        }
+        
+    }
+    /* Control how the page is displayed on the current page */
+    .chapter {
+        padding-top: var(--padding-chapter-top);
+        border-right-color : var(--standard-border-color);
+        border-right-width : var(--standard-border-width);
+        border-right-style : var(--standard-border-style);
+        padding-right: var(--padding-chapter-right);
+        padding-left: var(--padding-chapter-left);
     }
 
 }
 
 
+/* Small PC Only Settings --------------------------------------------------- */
+
+@media (min-width: 580px) and (max-width: 1420px) {
+
+    details {
+        visibility: hidden;
+    }
+   
+    .sidenote {
+        position   : sticky;
+        float      : right;
+        width      : 200px;
+        margin     : 15px;
+        margin-top : 0px;
+
+        padding    : 15px;
+        clear      : both;
+        z-index:  100;
+    }
+
+    
+    .margin-comment {
+
+        .sidenote {
+            top: 60px;
+            right: 20px;
+            left: unset;
+            margin: 10px !important;
+        }
+    }
+
+    .acronym {
+
+        .acronym-detail {
+            top      : 60px;
+            right    : 20px;
+            bottom   : unset;
+            left     : unset;
+            position : fixed;
+            width    : 6100px;
+            margin   : 10px !important;
+            padding  : 10px;
+            border         : 1px solid var(--sidenote-border-color);
+        }
+    }
+
+
+    .cite {
+
+        
+        .cite-detail {
+            top: 60px;
+            right: 20px;
+            bottom: unset;
+            left: unset;
+            position: fixed;
+            margin: 10px !important;
+            
+        }
+
+    }
+
+  
+
+}
+
+/* Tablet Only Settings ----------------------------------------------------- */
+
+@media only screen and (min-width: 580px) and (max-width: 1200px) {
+    
+    body,
+    chapter{
+        margin       : 0;
+    }
+
+    nav {
+        display      : none;
+    }
+
+    article {
+        padding-top  : var(--padding-chapter-top);
+        margin-left  : var(--margin-article--tablet);
+        margin-right : var(--margin-article--tablet);             
+    }
+    
+    .page {
+        margin       : 0px;
+        width        : inherit;
+    }
+    
+    
+
+
+    .crosslinks-top {
+
+        .nav-button:nth-last-child(2),
+        .nav-button:nth-last-child(1) {
+            position: unset;
+        }        
+    }
+    
+    
+}
+
+
+.tableofcontents {
+    
+    columns     : 1;
+    position    : relative;
+    max-width   : 700px;
+    padding     : 0px;
+    white-space : pre;
+    border        : 2px solid lightgray;
+    padding       : 20px;
+    margin      : auto;
+    text-wrap   : stable;
+    background    : var(--table-row-bg-color);
+    
+    .chapterToc,
+    .appendixToc
+    {
+        margin-top: 40px;
+        font: var(--toc-font-color);
+        color: black !important;
+        
+        border-bottom: 0.1px solid lightgray;
+        display: flow-root;
+        line-height: var(--title-linewidth);
+
+        
+        .number
+        {
+            font: var(--toc-font-color);
+            float: right;
+        }
+        
+        .title
+        {
+            white-space: initial;
+            float: inherit;
+            width: 200px;
+
+            a
+            {
+                color: black  !important;
+            }
+        }
+    }
+    
+    .sectionToc
+    {
+        padding-bottom : 10px;
+        color          : black ;
+        display        : flow-root;
+        font           : var(--toc-s-----font);
+        line-height    : var(--text-lineheight) !important;
+
+        margin-top     : 30px;
+        
+        .number
+        {
+            float         : right;
+        }
+        
+        .title {
+            white-space   : normal;
+            float         : inherit;
+            padding-right : 5px;
+            
+            a{
+                color: black !important;
+            }
+        }
+    }
+
+    .subsectionToc
+    {
+        padding-top    : 0px;
+        padding-left   : 20px;
+        padding-right  : 0px;;
+        padding-bottom : 0px;
+        
+        font           : var(--toc-ss----font);
+        
+        line-height    : var(--text-lineheight) !important;
+        display        : flow-root;
+
+        .number {
+            float: right;
+            color: black;
+        } 
+        
+        .title {
+            white-space: normal;
+            float: inherit;
+            padding-right: 10px;
+            a{
+                color: black;
+            }
+        }
+        
+    }
+
+     .subsubsectionToc
+    {
+        padding-top    : 0px;
+        padding-left   : 40px;
+        padding-right  : 0px;
+        padding-bottom : 0px;                       
+        display        : flow-root;
+
+        a {
+            font           : var(--toc-sss---font);
+            color: black !important;
+            line-height    : var(--text-lineheight) !important;
+            margin: 0px;
+        }
+        
+    }
+
+}
+
+/* Mobile Only Settings ----------------------------------------------------- */
+
+dd {
+    margin-left: 30px !important;
+
+
+    p {
+        margin-top: 5px !important;
+        padding-right: 20px !important;
+    }
+}
 
 
 @media only screen and (max-width: 580px) {
     /* Define it for small screen usage (i.e., Mobile Phones) */
 
+    .footer-wrapper {
+
+        width: calc(100vw);
+        position: relative;
+        left: calc(var(--margin-article--mobile) * -1);
+
+        .author-notes, 
+        .footer {
+             transform: translateX(var(--margin-article--mobile));
+            max-width: 80%;
+            
+        }
+        
+    }
+    
+    .crosslinks-wrapper {
+
+        width: calc(100vw);
+        position: relative;
+        left: calc(var(--margin-article--mobile) * -1);
+
+        .crosslinks-top {
+            transform: translateX(var(--margin-article--mobile));
+            max-width: 80%;
+
+        }
+        
+        .color-partial,
+        .color-half,
+        .color-full {
+            display:  none;        
+        }
+    }
+    
+    .code-wrapper {
+        width: calc(100vw);
+        background-color: var(--code-bg-color);
+        position: relative;
+        left: calc(var(--margin-article--mobile) * -1);
+        pre {
+            transform: translateX(var(--margin-article--mobile));
+            max-width: 80%;
+        }
+    }
+    
+    nav.wide {
+        display : none;
+        height          : calc(var(--nav-toc-height) -  var(--core-line-height));
+    }
+
+    .chapter-contents{
+        top: calc( var(--core-line-height) + 20px);
+        max-width: 80%;
+    }
+
+    .copiable-link{
+        display: none;
+    }
+
+    .subsubsection-header,
+    .subsection-header,
+    .section-header,
+    .chapter-header{
+
+        .number,
+        .title{
+            line-height:  var(--title-linewidth) !important;
+            font: var(--h4-s-text-font) !important;
+        }
+    }
+    
     body {
-        margin: 0px;
+        margin             : 0px;
+        font: var(--main-stxt-font);
+        line-height        : var(--text-lineheight);
+    }
+
+    
+
+    .crosslinks-top {
+
+        padding-top: 30px;
+ 
+
+        .nav-button {
+
+                   align-items: center;
+  display: flex;
+            
+            i {
+                float:left;
+            }
+
+            a {
+                display: block;
+                padding-left: 20px ! important;
+                max-width: 80%;
+                margin-top: unset;
+            }
+        }
+
+        .nav-button:nth-last-child(1),
+        .nav-button:nth-last-child(2) {
+
+            i {
+                display: none;
+            }
+            
+            position: unset;
+        }
+
+        
+        
+        z-index: 100;
+        
     }
     
     .chapter {
-      
-        border-right: 0px;
-        width:        80%;
+        margin             : auto;
+        border-right       : 0px;
+        margin-left : var(--margin-article--mobile) !important;
+        margin-right: var(--margin-article--mobile) !important;
+        padding-left       : 0px;
+    }
+
+    ul {
+            padding-left: 20px;
+    }
+
+    .quote {
+        padding-left: 0px;
     }
 
     nav.wide {
-        z-index: 9999;
+        top: calc(var(--nav-toc-pos-top) - var(--supp-line-height));
     }
+
     
-    /* Glossary Settings */
-
-    .acronym {
-
-        .acronym-short {
-            color: #1481b8;
-            text-decoration: none;
-            border-bottom: solid 1px rgba(222, 233, 237, 0);
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .acronym-short:hover {
-            color: #1481b8;
-            border-bottom: solid 1px #dee9ed;
-        }
-        
-        .acronym-detail {
-            position: absolute;            
-            text-align: left;
-            width: 250px;
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            display: none;
-            background: white;
-            border: 0.5px solid dimgray;
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2),
-                        0 6px 20px 0 rgba(0, 0, 0, 0.19);
-            z-index: 999;
-        }
-
-        .acronym-short:hover~.acronym-detail  {
-            color: #1481b8;
-            display: block;        
-        }
-    }
-
-     
-    .margin-comment {
-
-        .ellipsis {
-            color: #1481b8;
-            text-decoration: none;
-            border-bottom: solid 1px rgba(222, 233, 237, 0);
-            transition: color 0.2s ease, border-color 0.4s ease;
-        }
-
-        .ellipsis:hover {
-            color: #1481b8;
-            border-bottom: solid 1px #dee9ed;
-        }
-        
-        .sidenote {
-            position: absolute;
-            text-align: left;
-            width: 250px;
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            display: none;
-            background: color-mix(var(--header-color), white 50%);
-            border: 0.5px solid color-mix(var(--header-color), white 20%);
-            font: normal 12px/20px "Source Sans Pro", sans-serif;
-            padding: 10px;
-            z-index: 999;
-        }
-
-        .sidenote::before {
-            content:  "Anectode:\A";
-            white-space: pre;
-            font: bold 12px/20px "Source Sans Pro", sans-serif;
-        }
-        
-        .ellipsis:hover~.sidenote  {
-            color: black;
-            display: block;
-        }
-
-        .ellipsis:focus~.sidenote  {
-            color: black;
-            display: block;        
-        }
-    }
-
     figcaption.caption {
-
-        width: 60vw;
         
-        text-align: left;
-        text-indent: 0px;
+        text-align         : left;
+        text-indent        : 0px;
         
-        font-size: 15px;
+        font-size          : 15px;
         
-    }
-    
-    .crosslinks-top {
-        display: flex;
-        justify-content: space-between;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        position: absolute;
-        z-index: 999;
-        top: 70px;
-        width: 80vw;
-        background: white;
-
-        a {
-            font: bold 14px/10px "Source Sans Pro", sans-serif;
-            color: color-mix(var(--header-color), black 75%);
-        }
-        
-        .nav-inactive {
-            font: bold 14px/10px "Source Sans Pro", sans-serif;
-            color: color-mix(var(--header-color), black 25%);
-        }
     }
 
    
-    
-    .header {
-        
-      
-       
 
-        /* .header-left { */
-        /*     white-space: pre; */
-        /*     float: left; */
-        /*     padding-left: 30px; */
-
-        /*     .header-webBook { */
-        /*        position: absolute; */
-        /*        top: 8px; */
-        /*     } */
-
-        /*     .header-lecture-grade { */
-        /*         font: bold 20px/16px "Source Sans Pro", sans-serif; */
-        /*     } */
-        /*     .header-lecture-name { */
-        /*         font: bold 20px/16px "Source Sans Pro", sans-serif; */
-        /*     } */
-        /* } */
-        
-        .header-lecture-grade {
-            font: bold 24px/20px "Source Sans Pro", sans-serif;
-        }
-
-        /* .header-right { */
-        /*     white-space: pre-line; */
-        /*     float: right; */
-        /*     text-align: right; */
-        /*     padding-right: 30px; */
-        /* } */
-
-        
+    .code-lang {
+        visibility         : hidden;
     }
-
-    .footer {
-
-        border-top: 1px solid #DCDCDC;
-        padding-top: 20px;
-        padding-bottom: 20px;
-        width: 800 px;
-        background: white;
-        line-height: 2;
-        font: 12px/18px "Source Sans Pro", sans-serif;
-        .footer-left {
-            white-space: pre;
-        }
-        
-    }
-    
-    .section-header {
-        display: flow-root;
-        border-bottom: 1px solid var(--header-color);
-        margin: 20px 0 0 0;
-        padding-bottom: 1px;
-
-        /* Configure the PDF icon */
-        a {
-            color: red;
-            position: absolute;
-            left: 10px;
-            text-align: left;        
-        }
-
-        .number {
-            float: right;
-            font: bold 16px/20px "Source Sans Pro", sans-serif;
-            color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-        }
-        
-        .title  {
-            float: left;
-            font: bold 16px/20px "Source Sans Pro", sans-serif;
-            color: color-mix(color-mix(var(--header-color), brown 40%), black 50%);
-        }
-
-        .knowledge {
-
-            font: bold 16px/20px "Source Sans Pro", sans-serif;
-
-        }
-
-      
-
-        
-    }   
 
  
     
+
+
+    .mode-line
+    {        
+        display            : block;
+
+        .supp-line
+        {
+            display : none;
+        }
+
+        .core-line
+        {
+            top:    0px;
+            height: 40px;
+            box-shadow: 0px 7px 9px -10px black;
+        }
+
+        .button-group
+        {
+            .dropdown {
+                display: none;
+            }
+
+            .small-button {
+                display: block;
+            }
+        }
+
+        .current-header
+        {
+            overflow-x: auto;
+            padding-top: 0px;
+            padding-left: 10px;
+            white-space: nowrap;
+
+            text-overflow: ellipsis;
+            display: block;
+            overflow: hidden;
+            max-width: 80%;
+            width: 50%;
+
+            .header-pretext{
+                display: none;
+            }
+        }
+        
+    }
+
+   
+
+    .crosslinks-bottom {
+        background: var(--chosen-science) !important;
+        width : 100% !important;
+    }
+
+
+    figure {
+
+        padding: unset;
+
+    figcaption.caption {
+        font               : var(--mode-text-font) !important;
+        line-height        : 1.8 !important;
+        word-break         : break-word;
+        padding: 0px;
+        padding-bottom: 10px;
+        
+    }
+    }
+
     
-    body {
-        font-size: 15px;
-        line-height: 1.8;
+    .acronym {
+
+        .acronym-detail {
+            display        : none;
+        }
+        
+       
     }
 
-    .small-caps {
-        font-size: 12px;
-    }
+    .margin-comment
+    {
+        .ellipsis
+        {
+            display: none;
+        }
+        
+        .sidenote::before
+        {
+            content:  "(";
+            font: unset;
+        }
 
-    article {
-        width: 100%;
+        .sidenote::after
+        {
+            content:  ")";
+        }
+        
+        .glossary,
+        .sidenote
+        {
+            
+            padding    : 0px !important;
+            position   : unset;
+            background : unset;
+            display    : inline;
+            border     : unset;
+            box-shadow : unset;
+            color      : gray !important;
+            font       : var(--main-stxt-font);
+
+            code
+            {
+                color: unset;
+                font-size: unset;
+            }
+        }
     }
     
-    article h1.part {
-        font-size: 30px;
-        padding: 97px 0 17px 0;
+    .sidenote
+    {
+        color: var(--sidenote-text-color);
+        background-color: var(--sidenote-bg-color);
+        display        : block;
+        width          : unset;
+        border         : unset;        
+        position       : unset;
+        padding        : 10px;
+        border         : 1px solid var(--sidenote-border-color);
+        margin-top:   15px;
+        display: table;
+        margin: 0 auto;
+        margin-bottom:   15px;
+        
+
+        .sidenote-image
+        {
+            display: block;
+            width: 50% !important;
+            margin: auto;
+        }
+        
+        .sidenote-text
+        {
+            display: block;
+            border-bottom: 0px solid;
+            border-top: 0px solid;
+            color: gray;
+        }
     }
 
-    /* Control the way chapter number looks on mobile */
-    article .number {
-        top: 30px;
-        font-size: 70px;
-    }
-    article p {
-        margin: 22px 0;
-    }
-    article ol,
-    article ul {
-        margin: 22px 0;
-        padding: 0 0 0 22px;
+
+    dd {
+          padding-right: 0px  !important;
+          margin-left: 0px  !important;
+          
+          pre {
+              width: calc(100vw - 120px) !important;
+          }
     }
 
-    blockquote {
-        margin: 27px 0 28px 0;
-    }
-    blockquote::before,
-    blockquote::after {
-        top: -17px;
-        font-size: 52px;
-    }
-    blockquote p {
-        margin: 0 22px;
-        font-size: 20px;
-        line-height: 33px;
-    }
+}
 
-    footer .next {
-        font-size: 15px;
+/* Upper Navigation Menu Settings  ------------------------------------------ */
+
+.dropdown {
+    
+    position           : relative;
+    float              : right;
+
+    button {
+        bottom         : 20px;
+        width          : 80px;
+        height         : 40px;
+        background     : none;
+        color          : var(--button-text-color);
+        border         : none;
+        margin-right   : 20px;
+        font-weight    : bold;
     }
 }
 
+.dropdown-content {
+    display            : none;
+    position           : absolute;
+    min-width          : 130px;
+    width              : 280px;
+    box-shadow         : var( --margin-shadow-config);
+    padding            : 12px 16px;
+    background         : var(--dropdown-bg-color);
+    line-height        : 1.8;
+    right              : 10px;
+    z-index            : 100;
+
+    border: 1px solid black;
+    border-top:unset;
+   
+
+    font: var(--dropdown-font);
+
+    a {
+        color: var(--dropdown-text-color);
+    }
+
+    kbd {
+        float            : right;
+        margin-left      : 20px;
+    }
+
+    hr {
+        height           : 0.5px;
+        border           : none;
+        background-color : gray;
+        
+    }
+    
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Utility Classes ---------------------------------------------------------- */
+
+.blur   {
+    /* Add blurring effect when the TOC is shown in Tablet mode */
+    filter             : blur(2px);
+    -webkit-filter     : blur(2px);
+    -moz-filter        : blur(2px);
+    -o-filter          : blur(2px);
+    -ms-filter         : blur(2px);
+}
+
+#blur-transition{
+    -webkit-transition : all 0.5s ease;
+    -moz-transition    : all 0.5s ease;
+    -o-transition      : all 0.5s ease;
+    transition         : all 0.5s ease;
+}
+
+.category-def {
+    color: black;
+}
+
+.def-var-arguments {
+    font-weight: normal !important;
+}
+
+
+.def-name {
+
+        color: var(--code-font-color) !important;
+        font: var(--code-text-font);
+    }
+
+.deftypefn,
+.deffn,
+.deffnx,
+.defvr{
+    text-decoration: underline;
+    text-underline-position: under;
+
+    code {
+        text-decoration: unset;
+    }
+    
+
+    
+}
+
+.def-name
+{
+    color: var(--code-font-color) !important;
+    font: var(--code-text-font);
+}
+
+
+
+.option,
+.options,
+.command {
+    font: var(--code-text-font); 
+    color: #57109D !important;
+}
+
+
+.env {
+    font: var(--code-text-font); 
+    color: #ff6362 !important;
+}
+
+
+.dd-block {
+    display: none;
+}
+
+
+.dd-block-is-visible {
+    display: block;  
+}
+
+dl.def-block
+{
+
+    border-color: var(--block-border-color);
+    border-style: var(--block-border-style);
+    border-width: var(--block-border-width);
+    grid: unset;
+    margin-top: 10px;
+    margin-bottom: 10px;
+   
+    
+    dt.def-line
+    {
+        /* Control how function definition headers are displayed */
+        background     : var(--code-header-bg-color);
+        padding-left   : 10px;
+        padding-top    : 5px;
+        padding-bottom : 5px;
+        min-height: 24px;
+    }
+
+    dd
+    {
+        /* Control how the contents of the function definition are displayed */
+        background     : var(--defn-block-body-bg-color);
+        padding-top    : 10px;
+        padding-left   : 15px;
+        padding-right  : 15px !important;
+        margin         : 0px !important;
+
+        dd {
+            display: unset;
+        }
+    }
+    
+    dt
+    {
+        
+        em
+        {
+            font-style: initial;
+        }
+        
+        code
+        {
+            text-underline-position : under;
+            font-weight             : normal !important;
+            background-color        : transparent !important;
+            border                  : 0px !important;
+            color                   : var(--chosen-science) !important;
+            font                    : var(--code-text-font);
+        }
+    }
+}
+
+.index-search {
+    position: fixed;
+    background: var(--header-bg-color);
+    bottom: 0px;
+    width: calc(100vw - var(--nav-width)) ;
+
+    left: calc(var(--nav-width));
+    
+    border-top-color : var(--standard-border-color);
+    border-top-width : var(--standard-border-width);
+    border-top-style : var(--standard-border-style);
+
+    font: var(--comm-text-font);
+    
+    table {
+        thead {
+            display: none;
+        }
+
+    }
+
+    .dt-layout-start {
+        display: none !important;
+    }
+
+    .dt-layout-end {
+        margin-left: unset !important;
+        padding-right: 20px;
+    }
+
+    .dt-search {
+        
+        label {
+            display : none !important;
+        }
+
+        input {
+            width: 20vw;
+        }
+    }
+
+    .dt-container {
+        padding-left: var(--nav-article-gap-width);
+        padding-top: 10px;
+        padding-bottom: 0px;
+        padding-right: var(--nav-article-gap-width);
+
+        p {
+            margin: 0px;
+        }
+
+        .dt-layout-row:nth-child(3) {
+            display: none !important;
+        }
+    }
+
+    .dt-scroll-body {
+        border-bottom: unset !important;
+    }
+    
+}
+
+
+.env,
+.option,
+.options,
+.command,
+.var,
+.file,
+.verb,
+.samp {
+    font             : var(--code-text-font);
+    color:            var(--code-font-color);
+    background-color : transparent !important;
+    font-weight      : normal !important;
+    border           : 0px !important;
+    padding-left     : 0px !important;
+    padding-right    : 0px !important;
+}
+
+
+var.def-var-arguments {
+
+
+        color: black;
+        font: var(--code-text-font);
+
+    
+}
+
+.lwarp-center-block-image {
+    background: var(--sidenote-bg-color);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: table;
+    width: 100%;
+    table-layout: fixed;    /* For cells of equal size */
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: var(--button-radius);
+
+    span {
+        display: table-cell;
+        text-align: center;
+    }
+}
+
+.table-minor {
+
+    padding: unset !important;
+    display: table;
+    width: 100%;
+    table-layout: fixed;    /* For cells of equal size */
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    display: flex;
+    align-items:center;
+
+    .block-image {
+        border-top-left-radius: var(--button-radius);
+        border-bottom-left-radius: var(--button-radius);
+        background: var(--sidenote-bg-color);
+        display: table-cell;
+        text-align: center;
+        width: 30%;
+        border-right:  1px solid var(--knowledge-block);
+
+        img {
+            display: block;
+            margin: auto;
+            width: 50%;
+            margin-top: 10px;
+            margin-bottom: 10px;           
+        }
+    }
+
+    .makebox {
+
+        padding-left:10px;
+        
+    }
+}
+
+
+
+/* Sidebar TOC Configurations */
+
+.toc-sticky-bar {
+    clear           : both;
+    position        : sticky;
+    top             : 0;
+    z-index         : 20;
+    width           : 100%;
+    box-sizing      : border-box;
+    padding         : 10px 50px 12px 25px;
+    background      : var(--nav-bg-color);
+    border-bottom   : 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow      : 0 4px 10px -4px rgba(0, 0, 0, 0.35);
+    white-space     : normal;
+}
+
+.toc-sticky-bar pagefind-modal-trigger {
+    padding-bottom  : 8px;
+}
+
+.toc-sticky-bar pagefind-modal-trigger:empty {
+    display         : none;
+    padding         : 0;
+}
+
+.toc-filter-wrap {
+    position        : relative;
+    display         : flex;
+    align-items     : center;
+    width           : 100%;
+}
+
+.toc-filter-icon {
+    position        : absolute;
+    left            : 10px;
+    font-size       : 12px;
+    color           : var(--toc-search-placeholder);
+    pointer-events  : none;
+}
+
+.toc-filter-input {
+    width           : 100%;
+    box-sizing      : border-box;
+    padding         : 6px 26px 6px 30px;
+    font-family     : "Roboto", sans-serif;
+    font-size       : 13px;
+    line-height     : 1.4;
+    color           : var(--nav-font-color);
+    background      : var(--toc-search-bg);
+    border          : 1px solid var(--toc-search-border);
+    border-radius   : 4px;
+    outline         : none;
+    transition      : border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.toc-filter-input::placeholder {
+    color           : var(--toc-search-placeholder);
+}
+
+.toc-filter-input:focus {
+    border-color    : var(--toc-active-accent);
+    background      : rgba(255, 255, 255, 0.16);
+}
+
+.toc-filter-input::-webkit-search-cancel-button {
+    -webkit-appearance : none;
+    appearance         : none;
+}
+
+.toc-filter-clear {
+    position        : absolute;
+    right           : 6px;
+    border          : none;
+    background      : transparent;
+    color           : var(--nav-font-color);
+    font-size       : 16px;
+    line-height     : 1;
+    padding         : 2px 5px;
+    cursor          : pointer;
+    opacity         : 0.75;
+}
+
+.toc-filter-clear:hover {
+    opacity         : 1;
+    color           : var(--toc-active-accent);
+}
+
+.toc-filter-empty {
+    white-space     : normal;
+    text-align      : center;
+    font-size       : 13px;
+    font-style      : italic;
+    opacity         : 0.75;
+    padding         : 16px 6px;
+    color           : var(--nav-font-color);
+}
+
+.toc .toc-chapter-group {
+    margin-top      : 14px;
+    white-space     : normal;
+}
+
+.toc .toc-chapter-group:first-of-type {
+    margin-top      : 8px;
+}
+
+.toc .toc-chapter-group > .chapterToc,
+.toc .toc-chapter-group > .appendixToc,
+.toc .toc-chapter-group > .addchapToc {
+    
+    display         : flex;
+    align-items     : baseline;
+    gap             : 6px;
+    margin-top      : 0;
+    padding         : 5px 6px 5px 4px;
+    border-left     : 3px solid transparent;
+    box-sizing      : border-box;
+    white-space     : normal;
+    transition      : background-color 0.15s ease, border-color 0.15s ease;
+    
+}
+
+.toc .toc-chapter-toggle {
+    order           : 0;
+    flex-shrink     : 0;
+    width           : 18px;
+    height          : 18px;
+    padding         : 0;
+    margin          : 0;
+    border          : none;
+    background      : transparent;
+    color           : var(--nav-font-color);
+    cursor          : pointer;
+    display         : inline-flex;
+    align-items     : center;
+    justify-content : center;
+    opacity         : 0.8;
+    font-size       : 11px;
+    transition      : opacity 0.15s ease, color 0.15s ease;
+}
+
+.toc .toc-chapter-toggle i {
+    transition      : transform 0.18s ease;
+}
+
+.toc .toc-chapter-group:not(.toc-collapsed) .toc-chapter-toggle i {
+    transform       : rotate(90deg);
+}
+
+.toc .toc-chapter-toggle:hover {
+    opacity         : 1;
+    color           : var(--toc-active-accent);
+}
+
+.toc .toc-chapter-group.toc-collapsed > .toc-chapter-children {
+    display         : none;
+}
+
+.toc .sectionToc,
+.toc .subsectionToc,
+.toc .subsubsectionToc {
+    display         : flex;
+    align-items     : baseline;
+    white-space     : normal;
+    border-left     : 3px solid transparent;
+    box-sizing      : border-box;
+    transition      : background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc .sectionToc {
+    margin-top      : 0px;
+    margin-bottom   : 0px;
+    padding         : 8px 6px 8px 8px;
+}
+
+.toc .subsectionToc {
+    margin-top      : 0px;
+    margin-bottom   : 0px;
+    padding         : 5px 6px 5px 20px;
+}
+
+.toc .subsubsectionToc {
+    margin-top      : 2px;
+    margin-bottom   : 2px;
+    padding         : 2px 6px 2px 30px;
+}
+
+.toc .chapterToc .title,
+.toc .appendixToc .title,
+.toc .addchapToc .title,
+.toc .sectionToc .title,
+.toc .subsectionToc .title,
+.toc .subsubsectionToc .title {
+    order           : 1;
+    flex            : 1;
+    min-width       : 0;
+    float           : none;
+    max-width       : none !important;
+    white-space     : normal;
+    padding-right   : 4px;
+}
+
+.toc .chapterToc .number,
+.toc .appendixToc .number,
+.toc .addchapToc .number,
+.toc .sectionToc .number,
+.toc .subsectionToc .number,
+.toc .subsubsectionToc .number {
+    order           : 2;
+    float           : none;
+    margin-left     : 8px;
+    flex-shrink     : 0;
+    opacity         : 0.85;
+}
+
+.toc .chapterToc:hover,
+.toc .appendixToc:hover,
+.toc .addchapToc:hover,
+.toc .sectionToc:hover,
+.toc .subsectionToc:hover,
+.toc .subsubsectionToc:hover {
+    background      : var(--toc-hover-bg);
+}
+
+.toc .toc-current-page {
+    border-left-color : var(--toc-current-page-border);
+}
+
+.toc .toc-active,
+.toc .toc-active {
+    background        : var(--toc-active-bg);
+    border-left-color : var(--toc-active-accent);
+    font-weight       : 600;
+}
+
+.toc .toc-active .title,
+.toc .toc-active .title a,
+.toc .toc-active .number {
+    color           : var(--toc-active-accent) !important;
+    opacity         : 1;
+}
+
+nav.wide .toc .toc-filter-hidden {
+    display         : none !important;
+}
+
+
+/*
+  PRESENTATION
+  ------------
+
+
+*/
+
+
+.presentation {
+
+    position: absolute;
+    width: 80vw;
+    top: 100px;
+    left: 100px;
+    right:100px;
+    height: 80vh;
+    background: var(--comment-block-bg-color);
+    box-shadow: var(--margin-shadow-config);
+    z-index: 1000;
+
+}
 
 /* -----------------------------------------------------------------------------
 /* flatweb.css ends here.
 /*
 /*
+
+
